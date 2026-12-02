@@ -1814,7 +1814,7 @@
 		)
 		(uuid "1b648af4-8e22-4991-b50d-8ff5c3e708a1")
 	)
-	(text "Overall:\n\n- Supports VDD = 5V or 3V3\n	- AMC1311B high-side voltage isolation with differential output\n	- ADuM5010 provides isolated 3V3 supply from 3V3 or 5V input\n- Differential output is filtered and converted to single-ended by TLV9001 op amp (U15)\n	- Output is centered around mid-supply (VDD/2) for ADC compatibility\n	- Second TLV9001 op amp (U14) buffers VDD/2 as the VREF mid-point\n- Input voltage appears as 0…2V across RSNS\n	- Bus voltage is scaled by top leg of 6 unit resistors RX before RSNS on bottom leg\n	- Design maintains <100 µA divider current and ≤75V across each RX resistor\n"
+	(text "Overall:\n\n- Supports VDD = 5V or 3V3\n	- AMC1311B high-side voltage isolation with differential output\n	- ADuM5010 provides isolated 3V3 supply from 3V3 or 5V input\n- Differential output is filtered and converted to single-ended by TLV9001 op amp (U6)\n	- Output is offset by VREF = VDD/2: 2.5V to 4.5V at VDD = 5V\n	- Second TLV9001 op amp (U5), a unity-gain follower, buffers VDD/2 as VREF\n- Input voltage appears as 0…2V across RSNS\n	- Bus voltage is scaled by top leg of 6 unit resistors RX before RSNS on bottom leg\n	- Design maintains <100 µA divider current and ≤75V across each RX resistor\n"
 		(exclude_from_sim no)
 		(at 43.18 174.498 0)
 		(effects
@@ -1836,7 +1836,7 @@
 		)
 		(uuid "2bbf6283-34ca-48c5-8a3d-3c01f5da2586")
 	)
-	(text "3.30V[5.0V]\n.\n.\n2.65V[3.5V]\n.\n.\n.\n0.65V[1.5V]\n.\n.\n0V"
+	(text "5.0V\n.\n.\n4.5V\n.\n.\n.\n2.5V\n.\n.\n0V"
 		(exclude_from_sim no)
 		(at 266.192 142.494 0)
 		(effects
@@ -1873,7 +1873,7 @@
 		)
 		(uuid "70f57d5f-1e92-451f-aa44-b89474b6654e")
 	)
-	(text "For amplifier we have:\nV_ADC = (VOUTP - VOUTN) + VREF\n\nIf VOUTP - VOUTN = -1V → V_ADC = VREF - 1V\nIf VOUTP - VOUTN = +1V → V_ADC = VREF + 1V\n\nVREF - 1V ≥ 0V   → VREF ≥ 1.0V\nVREF + 1V ≤ 3.3V → VREF ≤ 2.3V\nVREF_chosen = (1.0V + 2.3V) / 2 = 1.65V\nResult: Swings from 0.65V to 2.65V\n\nSame for 5V if VREF is maintained equal to VMID=VDD/2:\nVREF - 1V ≥ 0V   → VREF ≥ 1.0V\nVREF + 1V ≤ 5.0V → VREF ≤ 4.0V\nVREF_chosen = (1.0V + 4.0V) / 2 = 2.5V\nResult: Swings from 1.5V to 3.5V\n\n"
+	(text "For amplifier we have:\nV_ADC = (VOUTP - VOUTN) + VREF\n\nAMC1311 input is unipolar: 0…2V across RSNS gives\nVOUTP - VOUTN = 0…+2V (gain 1, SBAS786C p.6, p.10)\n\nU5 is a unity-gain follower of the R7/R8 divider:\nVREF = VDD × R8 / (R7 + R8) = 2.5V at VDD = 5V\nResult: Swings from 2.5V (0V in) to 4.5V (2V in)\nHigh side unpowered: failsafe Vdiff = -2.5V → V_ADC ≈ 0V\n\nAt VDD = 3V3, VREF = 1.65V and V_ADC clips at 3.3V\nfor inputs above 1.65V: this sheet needs VDD = 5V\nas drawn. Rescaling VREF and the divider: issue #2\n\n"
 		(exclude_from_sim no)
 		(at 189.992 113.03 0)
 		(effects
@@ -1965,12 +1965,6 @@
 		(diameter 0)
 		(color 0 194 0 1)
 		(uuid "25b11116-f211-4e5e-a0aa-31d1ed47c2c8")
-	)
-	(junction
-		(at 227.33 162.56)
-		(diameter 0)
-		(color 0 0 0 1)
-		(uuid "2dfc5094-e53e-407c-9bd5-42b540a484e5")
 	)
 	(junction
 		(at 107.95 69.85)
@@ -2129,12 +2123,6 @@
 		(uuid "d9b9b305-3718-48cd-a5a7-98969ef150e0")
 	)
 	(junction
-		(at 232.41 162.56)
-		(diameter 0)
-		(color 0 0 0 1)
-		(uuid "dc4e2f7b-fe10-4de6-b3f0-26cc6a2b9d6c")
-	)
-	(junction
 		(at 260.35 118.11)
 		(diameter 0)
 		(color 0 132 0 1)
@@ -2163,6 +2151,55 @@
 		(diameter 0)
 		(color 194 0 0 1)
 		(uuid "fcff7d62-07a6-44a0-be80-020a122076f9")
+	)
+	(wire
+		(pts
+			(xy 232.41 156.21) (xy 232.41 167.64)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "8e068ec3-f492-4341-801d-1cdc75463aab")
+	)
+	(wire
+		(pts
+			(xy 232.41 167.64) (xy 214.63 167.64)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "43aa5a34-1280-436b-8b0e-06092449e3ed")
+	)
+	(wire
+		(pts
+			(xy 214.63 167.64) (xy 214.63 153.67)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "3c1e6b79-3ef2-4e5d-8dec-7d4feaf183e6")
+	)
+	(junction
+		(at 214.63 153.67)
+		(diameter 0)
+		(color 0 194 0 1)
+		(uuid "33514837-c620-47bf-b180-374a2da9ed1f")
+	)
+	(label "GND"
+		(at 237.49 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1f0d1d4c-6ac5-498f-a337-ab85a8720101")
 	)
 	(wire
 		(pts
@@ -2793,17 +2830,6 @@
 		)
 		(uuid "558e376c-0d57-4183-a254-62cbc633a98b")
 	)
-	(wire
-		(pts
-			(xy 232.41 162.56) (xy 237.49 162.56)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 0 0 0 1)
-		)
-		(uuid "581013d2-f6d0-4163-bbdd-4a560b655c38")
-	)
 	(polyline
 		(pts
 			(xy 196.85 90.424) (xy 212.09 90.424)
@@ -2901,17 +2927,6 @@
 			(type default)
 		)
 		(uuid "6d94c75b-7b75-4dc2-a875-7fb45998c983")
-	)
-	(wire
-		(pts
-			(xy 227.33 162.56) (xy 232.41 162.56)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 0 0 0 1)
-		)
-		(uuid "6e10db81-d514-4c4c-80bf-248984134857")
 	)
 	(wire
 		(pts
@@ -3531,17 +3546,6 @@
 			(color 194 0 194 1)
 		)
 		(uuid "c10635e3-fd88-427d-86a5-9664bf98bf9f")
-	)
-	(wire
-		(pts
-			(xy 232.41 156.21) (xy 232.41 162.56)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 0 0 0 1)
-		)
-		(uuid "c5c1c265-eeb5-49eb-a286-32f3463146a3")
 	)
 	(wire
 		(pts
