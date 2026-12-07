@@ -958,7 +958,7 @@
 				)
 			)
 		)
-		(property "Value" "1n"
+		(property "Value" "1n 50V C0G"
 			(at 115.062 108.204 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1037,7 +1037,7 @@
 				)
 			)
 		)
-		(property "Value" "1n"
+		(property "Value" "1n 50V C0G"
 			(at 134.112 108.204 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1372,7 +1372,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 134.112 86.614 0)
 			(show_name no)
 			(do_not_autoplace no)
