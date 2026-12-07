@@ -6828,7 +6828,7 @@
 			)
 		)
 		(property "Value" "WS2812B-4020"
-			(at 22.86 48.514 0)
+			(at 30.48 56.515 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8269,25 +8269,24 @@
 		(dnp no)
 		(uuid "b137fe27-21c3-412b-889d-cfbfb33f14c8")
 		(property "Reference" "C7"
-			(at 21.59 29.21 0)
+			(at 24.13 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "100n 50V X7R"
-			(at 21.59 31.75 0)
+			(at 19.05 30.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
