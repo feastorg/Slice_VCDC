@@ -3909,7 +3909,7 @@
 			(uuid "808f95a2-7de3-4cd2-b466-f9ca029e795d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/DWV0008A.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/DWV0008A.stp"
 			(offset
 				(xyz 0 0 1.6)
 			)
@@ -14879,7 +14879,7 @@
 			(uuid "c18bb0fa-c4f3-4224-ac6a-12ed0efc7d99")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/RS_20_ADI.step"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/RS_20_ADI.step"
 			(offset
 				(xyz 0 0 0)
 			)
