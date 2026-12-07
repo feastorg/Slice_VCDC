@@ -2190,7 +2190,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "WS2812B_5050_1"
+		(symbol "KMLib_IC_Digital:WS2812B_4020_RGB_LED"
 			(pin_names
 				(offset 0.254)
 			)
@@ -2200,28 +2200,26 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "D"
-				(at 5.08 5.715 0)
+				(at 7.874 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right bottom)
 				)
 			)
-			(property "Value" "WS2812B_5050"
-				(at 1.27 -5.715 0)
+			(property "Value" "WS2812B_4020_RGB_LED"
+				(at 9.906 -6.604 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left top)
 				)
 			)
-			(property "Footprint" "SparkFun-LED:WS2812-5050-4pin"
+			(property "Footprint" "KMLib_IC_SMD:WS2812B-4020"
 				(at -16.51 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2233,7 +2231,7 @@
 					(justify left top)
 				)
 			)
-			(property "Datasheet" "https://cdn.sparkfun.com/datasheets/BreakoutBoards/WS2812B.pdf"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C965557.html"
 				(at -33.02 -10.795 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2245,7 +2243,7 @@
 					(justify left top)
 				)
 			)
-			(property "Description" "RGB LED with integrated controller"
+			(property "Description" "Worldsemi WS2812B-4020 side-emitting RGB LED with integrated controller, 4.0 x 2.0 mm, one-wire 800 kbit/s GRB, VDD 3.7 to 5.3 V"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2256,18 +2254,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "DIO-12503"
-				(at 0 -13.97 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "SparkFun RGB LED NeoPixel addressable WS2812 APA102"
+			(property "ki_keywords" "RGB LED NeoPixel addressable WS2812B-4020 side-emitting side-view"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2278,7 +2265,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"
+			(property "ki_fp_filters" "WS2812B-4020*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2289,7 +2276,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_0_0"
+			(symbol "WS2812B_4020_RGB_LED_0_0"
 				(text "RGB"
 					(at 2.286 -4.191 0)
 					(effects
@@ -2299,7 +2286,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_0_1"
+			(symbol "WS2812B_4020_RGB_LED_0_1"
 				(polyline
 					(pts
 						(xy 1.27 -2.54) (xy 1.778 -2.54)
@@ -2396,7 +2383,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_1_1"
+			(symbol "WS2812B_4020_RGB_LED_1_1"
 				(pin power_in line
 					(at 0 7.62 270)
 					(length 2.54)
@@ -2407,7 +2394,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2425,7 +2412,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2443,7 +2430,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2461,7 +2448,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3795,6 +3782,146 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(rectangle
 		(start 15.24 105.41)
@@ -4691,7 +4818,7 @@
 	)
 	(wire
 		(pts
-			(xy 16.51 133.35) (xy 27.94 133.35)
+			(xy 26.67 133.35) (xy 27.94 133.35)
 		)
 		(stroke
 			(width 0.2032)
@@ -5103,7 +5230,7 @@
 		(uuid "3b90ed2a-3dc9-45b3-a217-b6e61efe96a3")
 	)
 	(label "ESTOP"
-		(at 16.51 133.35 0)
+		(at 16.51 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5547,7 +5674,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Module:Arduino_Nano"
+		(property "Footprint" "KMLib_Boards_Modules:Arduino_Nano_Headers"
 			(at 40.64 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6386,7 +6513,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+		(property "Footprint" "KMLib_IC_SMD:SOIC_05WU-7_DIO"
 			(at 35.56 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6680,8 +6807,7 @@
 		)
 	)
 	(symbol
-		(lib_name "WS2812B_5050_1")
-		(lib_id "SparkFun-LED:WS2812B_5050")
+		(lib_id "KMLib_IC_Digital:WS2812B_4020_RGB_LED")
 		(at 30.48 40.64 0)
 		(unit 1)
 		(body_style 1)
@@ -6701,8 +6827,8 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B_5050"
-			(at 22.86 48.514 0)
+		(property "Value" "WS2812B-4020"
+			(at 30.48 56.515 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6711,7 +6837,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KMLib_IC_SMD:WS2812-5050-4PIN"
+		(property "Footprint" "KMLib_IC_SMD:WS2812B-4020"
 			(at 13.97 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6723,7 +6849,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://cdn.sparkfun.com/datasheets/BreakoutBoards/WS2812B.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C965557.html"
 			(at -2.54 51.435 0)
 			(hide yes)
 			(show_name no)
@@ -6735,7 +6861,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "Worldsemi WS2812B-4020 side-emitting RGB LED with integrated controller, 4.0 x 2.0 mm, one-wire 800 kbit/s GRB, VDD 3.7 to 5.3 V"
 			(at 30.48 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -6746,28 +6872,17 @@
 				)
 			)
 		)
-		(property "PROD_ID" "DIO-12503"
-			(at 30.48 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
-			(uuid "583ce4e6-c782-416d-803c-3821e00b0361")
-		)
-		(pin "4"
 			(uuid "c7fa80a3-2147-4499-a174-62c20fbcff5e")
 		)
-		(pin "3"
-			(uuid "cc7a9319-74ac-4d82-bfd8-7738ef0b3437")
-		)
 		(pin "2"
+			(uuid "583ce4e6-c782-416d-803c-3821e00b0361")
+		)
+		(pin "3"
 			(uuid "cb9b3b66-f521-42c7-806a-3182d4f999c4")
+		)
+		(pin "4"
+			(uuid "cc7a9319-74ac-4d82-bfd8-7738ef0b3437")
 		)
 		(instances
 			(project "BREAD_Slice"
@@ -8153,26 +8268,25 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b137fe27-21c3-412b-889d-cfbfb33f14c8")
-		(property "Reference" "C22"
-			(at 21.59 29.21 0)
+		(property "Reference" "C7"
+			(at 24.13 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Value" "100nF"
-			(at 21.59 31.75 0)
+		(property "Value" "100n 50V X7R"
+			(at 19.05 30.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
@@ -8217,7 +8331,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "C22")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -8579,7 +8693,299 @@
 			)
 		)
 	)
-	(sheet_instances
+	(wire
+		(pts
+			(xy 16.51 110.49) (xy 26.67 110.49)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 132 132 1)
+		)
+		(uuid "6b5f2df2-0c03-477a-bd71-e12e75b47587")
+	)
+	(wire
+		(pts
+			(xy 26.67 118.11) (xy 26.67 120.65)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 132 132 1)
+		)
+		(uuid "d5a5b122-ce7b-40cd-b7be-11201861fe2f")
+	)
+	(wire
+		(pts
+			(xy 26.67 120.65) (xy 26.67 133.35)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 132 132 1)
+		)
+		(uuid "9cea1342-5bd3-4abe-b00b-ecd08adeefae")
+	)
+	(wire
+		(pts
+			(xy 26.67 120.65) (xy 22.86 120.65)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 132 132 1)
+		)
+		(uuid "2f445084-edf5-4eaa-b689-26a1b87c1e64")
+	)
+	(junction
+		(at 26.67 120.65)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6afa8562-f57b-44e4-a08a-387d59f18d89")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 26.67 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "244f045c-4582-4b4e-bed3-47df62f2eebc")
+		(property "Reference" "R10"
+			(at 29.21 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 29.21 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 26.67 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 26.67 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 26.67 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "afbcd6e8-fe96-4744-bbdd-7835876a82db")
+		)
+		(pin "1"
+			(uuid "415e1bbb-e62f-489a-99a8-5c30cf7dabe6")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 22.86 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5a0b2176-72ed-4d07-b856-f2a0d108b079")
+		(property "Reference" "R11"
+			(at 20.32 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100k"
+			(at 20.32 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 22.86 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 22.86 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3cfebb8d-411c-4f82-afbc-a826e4eb5e38")
+		)
+		(pin "1"
+			(uuid "0e4f3dc6-5338-4129-aa33-7b5971e4ebc2")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 22.86 128.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "48e004d9-6208-473e-ad1d-50a7802b7934")
+		(property "Reference" "#PWR021"
+			(at 22.86 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 22.86 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 22.86 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 22.86 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5a5bdfda-3214-451c-ab46-a0dde832f7a5")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)	(sheet_instances
 		(path "/"
 			(page "1")
 		)

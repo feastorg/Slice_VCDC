@@ -958,7 +958,7 @@
 				)
 			)
 		)
-		(property "Value" "1n"
+		(property "Value" "1n 50V C0G"
 			(at 115.062 108.204 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1027,7 +1027,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0447ce00-9eeb-46b8-9844-f0d184578e55")
-		(property "Reference" "C7"
+		(property "Reference" "C22"
 			(at 134.112 106.172 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1037,7 +1037,7 @@
 				)
 			)
 		)
-		(property "Value" "1n"
+		(property "Value" "1n 50V C0G"
 			(at 134.112 108.204 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1089,7 +1089,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/fb558bf0-5f57-4d6a-b949-86f12669227c"
-					(reference "C7")
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -1372,7 +1372,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 134.112 86.614 0)
 			(show_name no)
 			(do_not_autoplace no)
