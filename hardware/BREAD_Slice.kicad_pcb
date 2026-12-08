@@ -15407,6 +15407,54 @@
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
 	)
+	(gr_text "I_IN+"
+		(at 166.6 55.279 0)
+		(layer "F.SilkS")
+		(uuid "911e8b5a-3acd-4c99-999a-16c1b342ca3e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "I_IN-"
+		(at 166.6 62.779 0)
+		(layer "F.SilkS")
+		(uuid "498ba889-04b9-4aa3-b426-ac40c88bf275")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "DC_BUS-"
+		(at 166.6 70.279 0)
+		(layer "F.SilkS")
+		(uuid "add1dd7e-2d1d-4b1f-9c26-d68f79498459")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "DC_BUS+"
+		(at 166.6 77.779 0)
+		(layer "F.SilkS")
+		(uuid "0cd7b838-8a1b-4062-8325-bcc8d59a4ea4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
 	(gr_text "BREAD Slice\nCurrent &\nVoltage Reader\nSLC_VCDC\nG3 r1 12-2026"
 		(at 128 103.5 270)
 		(layer "F.SilkS")
