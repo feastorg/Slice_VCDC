@@ -9096,4 +9096,15 @@
 		(color 221 133 0 1)
 		(uuid "38ca1cba-05bf-4666-9342-d286eec38f85")
 	)
+	(text "Build option B (12 V to Nano VIN) is not offered on this revision; see r2."
+		(exclude_from_sim no)
+		(at 101.6 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "01488ada-050a-4dae-914e-de4d3bad29a1")
+	)
 )
