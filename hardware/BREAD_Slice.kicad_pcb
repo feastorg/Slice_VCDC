@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "BREAD Slice / Current & Voltage Reader / SLC_VCDC")
+		(title "SLC_VCDC G3 r1")
 		(date "2026-12")
 		(rev "G3 r1")
 	)
