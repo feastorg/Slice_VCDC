@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "95cbe335-7170-4318-b643-1e3bb8bb810f")
 	(paper "A4")
+	(title_block
+		(title "BREAD Slice / Current & Voltage Reader / SLC_VCDC")
+		(date "2026-12")
+		(rev "G3 r1")
+	)
 	(lib_symbols
 		(symbol "power:GND"
 			(power global)
