@@ -17,13 +17,13 @@ package.
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J2 | none ([#5](https://github.com/feastorg/Slice_VCDC/issues/5)) | WAGO 2606-1104, 4 pins: **pin 1 DC_BUS+, pin 2 DC_BUS−** (voltage channel), **pins 3 and 4 the measured current path** (pin 4 to the ACS724's IP+, pin 3 to its IP−) |
+| J2 | `DC_BUS+`, `DC_BUS-`, `I_IN-`, `I_IN+` beside the terminal | WAGO 2606-1104, 4 pins: **pin 1 DC_BUS+, pin 2 DC_BUS−** (voltage channel), **pins 3 and 4 the measured current path** (pin 4 to the ACS724's IP+, pin 3 to its IP−) |
 
 J1 is the bus socket.
 
-J2's pins are not labelled on the silkscreen, so check pin 1 against the
-board renders before wiring. The isolated side (GNDISO) is tied to DC_BUS−
-through NT2 and floats at the bus voltage.
+J2's pin names are on the top silkscreen beside the terminal, one per pole.
+The isolated side (GNDISO) is tied to DC_BUS− through NT2 and floats at the
+bus voltage.
 
 ### Ratings
 
@@ -57,20 +57,16 @@ through the ACS724 is copper on both layers sized for 10 A at a 20 °C rise
 ## Status
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / Current &
-  Voltage Reader / SLC_VCDC / R1 11-2026".
+  Voltage Reader / SLC_VCDC / G3 r1 12-2026".
 - Tested: no bench records.
 - Known issues:
   [#2](https://github.com/feastorg/Slice_VCDC/issues/2) (r2: 5.3 mm
   isolation for buses above 60 V),
-  [#5](https://github.com/feastorg/Slice_VCDC/issues/5) (label J2's pins on
-  the silkscreen),
-  [#6](https://github.com/feastorg/Slice_VCDC/issues/6) (rename VREF, a
-  primary-side net named under the isolated sheet),
   [#8](https://github.com/feastorg/Slice_VCDC/issues/8) (add a SPICE check
   of the isolated front ends),
   [#13](https://github.com/feastorg/Slice_VCDC/issues/13) (leftovers after
-  the core v1 round: buck values, input parts, part numbers, 0603 parts, J2
-  placement, the silkscreen title).
+  the core v1 round: input parts, the remaining part numbers, 0603 parts,
+  J2 placement).
 
 ## Use
 
