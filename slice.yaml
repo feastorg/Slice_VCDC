@@ -14,6 +14,11 @@ hardware:
     thickness: 1.6mm
   mounting:
     pattern: slice-S-v0
+  exceptions:
+  - item: zones.front_io:J2
+    reason: the WAGO bus and current-sense terminal sits 14.3 mm behind the front opening, where the isolated layout put it; its wires reach it with the slice out of the case
+    retire_by: the isolation rework (#2) moves J2 to the front edge
+    issue: 13
   mcu:
     form_factor: nano
   core: v1

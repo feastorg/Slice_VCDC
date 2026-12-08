@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "3d7e695d-d32b-44be-9808-1a3a37f75e05")
 	(paper "A4")
+	(title_block
+		(title "SLC_VCDC G3 r1")
+		(date "2026-12")
+		(rev "G3 r1")
+	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:TLV9001IDCK"
 			(pin_names
@@ -3981,15 +3986,29 @@
 		)
 		(uuid "155da739-800e-47d4-8962-2316502bb027")
 	)
-	(label "VREF"
+	(global_label "VREF_PRI"
+		(shape passive)
 		(at 212.09 153.67 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "2abd884c-7eb5-4a19-b9a2-8b01a025eafe")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 212.09 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(label "VDD_ISO"
 		(at 91.44 57.15 180)
@@ -4438,6 +4457,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 210.82 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "07728744-f19a-47fe-bf09-72287d36d88f")
 		)
@@ -4597,6 +4627,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 234.95 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C2012X7R1E105K085AB"
 			(at 234.95 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -5026,6 +5067,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 191.77 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a8873c61-9539-4593-a8bf-0b4e82fd8c5e")
 		)
@@ -5185,6 +5237,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC1206FR-07665KL"
+			(at 39.37 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "795a8c82-5d16-498a-b013-c006efc485fd")
 		)
@@ -5264,6 +5327,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC1206FR-07665KL"
+			(at 39.37 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e1c19e2b-4f14-4258-9249-1f110426789b")
 		)
@@ -5333,6 +5407,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 250.19 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 250.19 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -5781,6 +5866,17 @@
 				)
 			)
 		)
+		(property "MPN" "C0805C331J5GACTU"
+			(at 200.66 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "098049c6-789a-4018-95cd-0cb7d36aed7e")
 		)
@@ -5850,6 +5946,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 39.37 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1206FR-07665KL"
 			(at 39.37 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -6031,6 +6138,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC1206FR-07665KL"
+			(at 39.37 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "66071824-0ab6-4f42-9dd5-cd337f0a8e09")
 		)
@@ -6193,6 +6311,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 246.38 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
 			(at 246.38 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6553,6 +6682,17 @@
 				)
 			)
 		)
+		(property "MPN" "C0805C331J5GACTU"
+			(at 246.38 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "b99efa9a-46f0-4151-a882-c2f07abed1a9")
 		)
@@ -6847,6 +6987,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC1206FR-07665KL"
+			(at 39.37 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6280464a-10ed-4a2d-9ba0-e4b0941daa07")
 		)
@@ -6916,6 +7067,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 39.37 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1206FR-07665KL"
 			(at 39.37 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7097,6 +7259,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 191.77 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4d12972b-8071-4d6f-a6d2-ab28ce0b9d1f")
 		)
@@ -7166,6 +7339,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 251.46 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 251.46 146.05 0)
 			(hide yes)
 			(show_name no)
