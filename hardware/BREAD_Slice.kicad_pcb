@@ -5816,7 +5816,20 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0805FR-073K3L"
+		(property "Spec" "0.1% 25ppm"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8f878f7d-15c0-45d5-b241-2175719b6320")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RT0805BRD073K3L"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -8034,7 +8047,20 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0805FR-073K3L"
+		(property "Spec" "0.1% 25ppm"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "739c27a7-ba33-4d10-8b97-4c3d2a76c4e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RT0805BRD073K3L"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -8513,7 +8539,20 @@
 				(justify mirror)
 			)
 		)
-		(property "Spec" "0.1%"
+		(property "MPN" "RT0805BRD0710KL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1154cbdc-e434-4b59-93ba-7bcbcc843337")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -12133,7 +12172,20 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0805FR-073K3L"
+		(property "Spec" "0.1% 25ppm"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6f98c533-98ab-486b-8f45-fed827df0eed")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RT0805BRD073K3L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -13713,7 +13765,20 @@
 				(justify mirror)
 			)
 		)
-		(property "Spec" "0.1%"
+		(property "MPN" "RT0805BRD0710KL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ddc21b60-73ab-458b-963c-cec5bfbd0538")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -15281,7 +15346,20 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0805FR-073K3L"
+		(property "Spec" "0.1% 25ppm"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d9d053a7-77fd-47e6-800e-05733f3ca365")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RT0805BRD073K3L"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -15461,7 +15539,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "20.05k 1%"
+		(property "Value" "20.0k 1%"
 			(at 0 -1.83 0)
 			(layer "B.Fab")
 			(uuid "ca72b710-ecd5-4cd1-9310-372fcf1c8fbc")
@@ -15491,6 +15569,19 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "77b4c656-1dfb-41c6-8bfc-1a5d301d3eae")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC1206FR-0720KL"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7a88f225-4e3d-4add-aa41-63d9cdf78f41")
 			(effects
 				(font
 					(size 1.27 1.27)
