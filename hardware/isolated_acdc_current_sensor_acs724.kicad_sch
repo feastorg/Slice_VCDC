@@ -1006,6 +1006,17 @@
 				)
 			)
 		)
+		(property "MPN" "C0805C102J5GACTU"
+			(at 119.38 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "26f20eb8-8096-4d20-bd30-33831d3f5244")
 		)
@@ -1075,6 +1086,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 138.43 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C0805C102J5GACTU"
 			(at 138.43 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -1420,6 +1442,17 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 138.43 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "443db643-2705-4219-a0fa-e390b63d6414")
 		)
@@ -1489,6 +1522,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 127 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
 			(at 127 100.33 0)
 			(hide yes)
 			(show_name no)
