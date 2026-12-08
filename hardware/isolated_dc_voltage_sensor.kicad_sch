@@ -1765,7 +1765,7 @@
 		)
 		(uuid "0d27ddd6-0243-48fc-8c7e-e2a16aaa31da")
 	)
-	(text "// Given:\nV_dc_max     = 400.0   // Max DC link voltage (V)\nV_fsr        = 2.0     // AMC1311 full-scale input voltage (V)\nV_res_max    = 75.0    // Max voltage per unit resistor (V)\nI_cross_max  = 100e-6  // Max divider current (A)\n\n// Divider total resistance (Ohm):\nR_total = V_dc_max / I_cross_max = 4_000_000 Ω\n\n// Minimum unit resistors needed:\nn_units = ceil(V_dc_max / V_res_max) = 6\n\n// Choose nearest E96 value:\nR_unit = 665_000 Ω\nR_top  = n_units * R_unit = 3_990_000 Ω\n\n// Sense resistor to get 2V at 400V input:\nR_sns = (V_fsr / (V_dc_max - V_fsr)) * R_top\n      = (2 / (400 - 2)) * 3_990_000 ≈ 20_050 Ω\n\n// Resulting:\nI_cross = V_dc_max / (R_top + R_sns) ≈ 99.7 µA\nP_unit  = V_res_max^2 / R_unit ≈ 6.6 mW\nP_total ≈ V_dc_max * I_cross ≈ 39.9 mW\n\n// Therefore:\n- six 665 kΩ resistors in series (top leg)\n- 20.05 kΩ resistor for RSNS (bottom leg)\n"
+	(text "// Given:\nV_dc_max     = 400.0   // Max DC link voltage (V)\nV_fsr        = 2.0     // AMC1311 full-scale input voltage (V)\nV_res_max    = 75.0    // Max voltage per unit resistor (V)\nI_cross_max  = 100e-6  // Max divider current (A)\n\n// Divider total resistance (Ohm):\nR_total = V_dc_max / I_cross_max = 4_000_000 Ω\n\n// Minimum unit resistors needed:\nn_units = ceil(V_dc_max / V_res_max) = 6\n\n// Choose nearest E96 value:\nR_unit = 665_000 Ω\nR_top  = n_units * R_unit = 3_990_000 Ω\n\n// Sense resistor to get 2V at 400V input:\nR_sns = (V_fsr / (V_dc_max - V_fsr)) * R_top\n      = (2 / (400 - 2)) * 3_990_000 ≈ 20_050 Ω -> 20.0 kΩ 1%\n\n// Resulting:\nI_cross = V_dc_max / (R_top + R_sns) ≈ 99.7 µA\nP_unit  = V_res_max^2 / R_unit ≈ 6.6 mW\nP_total ≈ V_dc_max * I_cross ≈ 39.9 mW\n\n// Therefore:\n- six 665 kΩ resistors in series (top leg)\n- 20.0 kΩ resistor for RSNS (bottom leg)\n"
 		(exclude_from_sim no)
 		(at 24.638 124.968 0)
 		(effects
@@ -1775,6 +1775,17 @@
 			(justify left)
 		)
 		(uuid "0f2d3432-3a1c-4ddd-825a-dc70f5d5a38b")
+	)
+	(text "// Divider ratio with R_sns = 20.0 kΩ:\nk = (R_top + R_sns) / R_sns\n  = (3_990_000 + 20_000) / 20_000 = 200.5\n\n// AMC1311B input (V_bus / k):\nat 400 V: 400 / 200.5 ≈ 1.995 V\nat 60 V (r1 rating): 60 / 200.5 ≈ 0.29925 V"
+		(exclude_from_sim no)
+		(at 73.66 124.46 0)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify left)
+		)
+		(uuid "0eee5f4a-d5a4-49a7-adfd-1c307b729dc4")
 	)
 	(text "// ========================================\n// Alternate Bus Voltage Design Cases (Fixed 6 Resistors)\n// ========================================\n// Note: The original 400 V case is the maximum supported \n// configuration and is shown previously in detail.\n// For all other lower voltage cases, we maintain  the same layout,\n// 6 unit resistors, and adjust their values so that voltage drop \n// is distributed equally, and thermal dissipation remains balanced.\n\n// Formula recap:\n//   R_total = V_dc_max / I_cross_max\n//   R_unit  = R_top / 6\n//   R_sns   = (V_fsr / (V_dc_max - V_fsr)) * R_top\n\n// ---------- 300V DC Bus ----------\nV_dc_max = 300.0\nR_total  = 3_000_000\nR_unit   = 499_000 Ω (E96)\nR_top    = 6 × 499_000 = 2_994_000 Ω\nR_sns    = (2 / (300 - 2)) * 2_994_000 ≈ 20_134 Ω\n\n// Therefore:\n// - six 499 kΩ resistors (top leg)\n// - 20.1 kΩ resistor for RSNS (bottom leg)\n\n// ---------- 250V DC Bus ----------\nV_dc_max = 250.0\nR_total  = 2_500_000\nR_unit   = 412_000 Ω (E96)\nR_top    = 6 × 412_000 = 2_472_000 Ω\nR_sns    = (2 / (250 - 2)) * 2_472_000 ≈ 20_161 Ω\n\n// Therefore:\n// - six 412 kΩ resistors (top leg)\n// - 20.2 kΩ resistor for RSNS (bottom leg)\n\n// ---------- 200V DC Bus ----------\nV_dc_max = 200.0\nR_total  = 2_000_000\nR_unit   = 332_000 Ω (E96)\nR_top    = 6 × 332_000 = 1_992_000 Ω\nR_sns    = (2 / (200 - 2)) * 1_992_000 ≈ 20_151 Ω\n\n// Therefore:\n// - six 332 kΩ resistors (top leg)\n// - 20.2 kΩ resistor for RSNS (bottom leg)\n\n// ---------- 150V DC Bus ----------\nV_dc_max = 150.0\nR_total  = 1_500_000\nR_unit   = 249_000 Ω (E96)\nR_top    = 6 × 249_000 = 1_494_000 Ω\nR_sns    = (2 / (150 - 2)) * 1_494_000 ≈ 20_270 Ω\n\n// Therefore:\n// - six 249 kΩ resistors (top leg)\n// - 20.3 kΩ resistor for RSNS (bottom leg)\n\n// ---------- 100V DC Bus ----------\nV_dc_max = 100.0\nR_total  = 1_000_000\nR_unit   = 165_000 Ω (E96)\nR_top    = 6 × 165_000 = 990_000 Ω\nR_sns    = (2 / (100 - 2)) * 990_000 ≈ 20_204 Ω\n\n// Therefore:\n// - six 165 kΩ resistors (top leg)\n// - 20.2 kΩ resistor for RSNS (bottom leg)\n\n// ---------- 48V DC Bus ----------\nV_dc_max = 48.0\nR_total  = 480_000\nR_unit   = 78.7 kΩ (E96)\nR_top    = 6 × 78_700 = 472_200 Ω\nR_sns    = (2 / (48 - 2)) * 472_200 ≈ 20_460 Ω\n\n// Therefore:\n// - six 78.7 kΩ resistors (top leg)\n// - 20.5 kΩ resistor for RSNS (bottom leg)\n\n// ---------- 24V DC Bus ----------\nV_dc_max = 24.0\nR_total  = 240_000\nR_unit   = 39.2 kΩ (E96)\nR_top    = 6 × 39_200 = 235_200 Ω\nR_sns    = (2 / (24 - 2)) * 235_200 ≈ 21_380 Ω\n\n// Therefore:\n// - six 39.2 kΩ resistors (top leg)\n// - 21.4 kΩ resistor for RSNS (bottom leg)\n\n// ---------- 12V DC Bus ----------\nV_dc_max = 12.0\nR_total  = 120_000\nR_unit   = 19.6 kΩ (E96)\nR_top    = 6 × 19_600 = 117_600 Ω\nR_sns    = (2 / (12 - 2)) * 117_600 ≈ 23_520 Ω\n\n// Therefore:\n// - six 19.6 kΩ resistors (top leg)\n// - 23.5 kΩ resistor for RSNS (bottom leg)\n"
 		(exclude_from_sim no)
@@ -4405,23 +4416,36 @@
 		(dnp no)
 		(uuid "1c53743c-74e5-447f-9996-1cb35e165dca")
 		(property "Reference" "R6"
-			(at 207.264 141.986 0)
+			(at 212.344 141.986 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "3.3k"
-			(at 207.518 143.764 0)
+			(at 212.344 143.764 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
+			(at 212.344 145.542 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
@@ -4457,7 +4481,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-073K3L"
+		(property "MPN" "RT0805BRD073K3L"
 			(at 210.82 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -5015,7 +5039,7 @@
 		(dnp no)
 		(uuid "5a87dac9-ef16-4c94-9a07-76ed4de81e65")
 		(property "Reference" "R4"
-			(at 191.77 125.73 90)
+			(at 191.77 123.952 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5025,6 +5049,16 @@
 			)
 		)
 		(property "Value" "3.3k"
+			(at 191.77 125.73 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
 			(at 191.77 127.508 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5067,7 +5101,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-073K3L"
+		(property "MPN" "RT0805BRD073K3L"
 			(at 191.77 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -5636,23 +5670,25 @@
 		(dnp no)
 		(uuid "87afcef9-d7ef-4474-b9e7-64b8c20143d0")
 		(property "Reference" "R8"
-			(at 240.284 154.686 0)
+			(at 239.522 154.686 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10k"
-			(at 240.538 156.464 0)
+			(at 239.522 156.464 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
@@ -5688,14 +5724,26 @@
 				)
 			)
 		)
-		(property "Spec" "0.1%"
-			(at 241.046 158.496 0)
+		(property "MPN" "RT0805BRD0710KL"
+			(at 237.49 156.21 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
+			(at 239.522 158.242 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -5725,23 +5773,25 @@
 		(dnp no)
 		(uuid "8da3cede-67f3-4838-8b06-18ce3875a20a")
 		(property "Reference" "R7"
-			(at 240.284 144.526 0)
+			(at 239.522 144.526 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10k"
-			(at 240.538 146.304 0)
+			(at 239.522 146.304 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
@@ -5777,14 +5827,26 @@
 				)
 			)
 		)
-		(property "Spec" "0.1%"
-			(at 241.046 148.336 0)
+		(property "MPN" "RT0805BRD0710KL"
+			(at 237.49 146.05 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
+			(at 239.522 148.082 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
@@ -6269,7 +6331,18 @@
 		(dnp no)
 		(uuid "b7c47f64-4d8c-4e32-bb6f-079f8bd58a94")
 		(property "Reference" "R9"
-			(at 246.38 114.3 90)
+			(at 242.316 116.078 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "3.3k"
+			(at 246.38 116.078 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6278,8 +6351,8 @@
 				)
 			)
 		)
-		(property "Value" "3.3k"
-			(at 246.38 116.078 90)
+		(property "Spec" "0.1% 25ppm"
+			(at 246.38 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6321,7 +6394,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-073K3L"
+		(property "MPN" "RT0805BRD073K3L"
 			(at 246.38 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6865,7 +6938,7 @@
 				)
 			)
 		)
-		(property "Value" "20.05k 1%"
+		(property "Value" "20.0k 1%"
 			(at 33.02 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6898,6 +6971,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 39.37 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1206FR-0720KL"
 			(at 39.37 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -7207,7 +7291,7 @@
 		(dnp no)
 		(uuid "f0bc251b-b529-4e77-9702-1749faa4c71f")
 		(property "Reference" "R5"
-			(at 191.77 138.43 90)
+			(at 191.77 140.208 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7217,6 +7301,16 @@
 			)
 		)
 		(property "Value" "3.3k"
+			(at 191.77 138.43 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
 			(at 191.77 136.652 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7259,7 +7353,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-073K3L"
+		(property "MPN" "RT0805BRD073K3L"
 			(at 191.77 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -7307,7 +7401,7 @@
 			)
 		)
 		(property "Value" "100n 50V X7R"
-			(at 252.73 157.48 0)
+			(at 252.73 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
