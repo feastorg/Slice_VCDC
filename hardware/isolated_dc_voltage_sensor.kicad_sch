@@ -4437,17 +4437,6 @@
 				(justify right)
 			)
 		)
-		(property "Spec" "0.1% 25ppm"
-			(at 212.344 145.542 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 212.598 143.51 90)
 			(hide yes)
@@ -4468,6 +4457,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
+			(at 212.344 145.542 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Description" "Resistor"
@@ -5058,16 +5058,6 @@
 				)
 			)
 		)
-		(property "Spec" "0.1% 25ppm"
-			(at 191.77 127.508 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 191.77 131.318 90)
 			(hide yes)
@@ -5082,6 +5072,16 @@
 		(property "Datasheet" ""
 			(at 191.77 129.54 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
+			(at 191.77 127.508 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6351,16 +6351,6 @@
 				)
 			)
 		)
-		(property "Spec" "0.1% 25ppm"
-			(at 246.38 114.3 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 246.38 119.888 90)
 			(hide yes)
@@ -6375,6 +6365,16 @@
 		(property "Datasheet" ""
 			(at 246.38 118.11 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
+			(at 246.38 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7310,16 +7310,6 @@
 				)
 			)
 		)
-		(property "Spec" "0.1% 25ppm"
-			(at 191.77 136.652 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 191.77 132.842 90)
 			(hide yes)
@@ -7334,6 +7324,16 @@
 		(property "Datasheet" ""
 			(at 191.77 134.62 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "0.1% 25ppm"
+			(at 191.77 136.652 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
