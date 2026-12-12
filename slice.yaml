@@ -15,6 +15,9 @@ hardware:
   mounting:
     pattern: slice-S-v0
   exceptions:
+  - item: copper
+    reason: 10 A passes 2.67 mm of B.Cu beside U2, a 51 K rise on 1 oz and 16 K on 2 oz (IPC-2221)
+    retire_by: r2 joins both layers at U2's current pins
   - item: zones.front_io:J2
     reason: the WAGO bus and current-sense terminal sits 14.3 mm behind the front opening, where the isolated layout put it; its wires reach it with the slice out of the case
     retire_by: the isolation rework (#2) moves J2 to the front edge
