@@ -59,6 +59,8 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / Current &
   Voltage Reader / SLC_VCDC / G3 r1 12-2026".
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records.
 - Known issues:
   [#2](https://github.com/feastorg/Slice_VCDC/issues/2) (r2: 5.3 mm
@@ -66,8 +68,7 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
   [#8](https://github.com/feastorg/Slice_VCDC/issues/8) (add a SPICE check
   of the isolated front ends),
   [#13](https://github.com/feastorg/Slice_VCDC/issues/13) (leftovers after
-  the core v1 round: input parts, the remaining part numbers, 0603 parts,
-  J2 placement).
+  the core v1 round).
 
 ## Use
 

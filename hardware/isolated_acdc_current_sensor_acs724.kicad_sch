@@ -1006,7 +1006,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0805C102J5GACTU"
+		(property "MPN" "TCC0805COG102J500BT"
+			(at 119.38 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C376861"
 			(at 119.38 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -1096,7 +1107,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0805C102J5GACTU"
+		(property "MPN" "TCC0805COG102J500BT"
+			(at 138.43 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C376861"
 			(at 138.43 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -1345,6 +1367,28 @@
 				)
 			)
 		)
+		(property "MPN" "ACS724LLCTR-50AB-T"
+			(at 151.13 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 151.13 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "619a1f80-3103-4509-9127-c3b9dceff9e5")
 		)
@@ -1453,6 +1497,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 138.43 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "443db643-2705-4219-a0fa-e390b63d6414")
 		)
@@ -1532,7 +1587,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-071KL"
+		(property "MPN" "0805W8F1001T5E"
+			(at 127 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17513"
 			(at 127 100.33 0)
 			(hide yes)
 			(show_name no)
