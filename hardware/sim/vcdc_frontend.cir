@@ -1,0 +1,66 @@
+* VCDC front ends: the isolated voltage channel (divider, AMC1311, TLV9001 difference
+* amplifier on a buffered 2.5 V) and the current channel (ACS724 and its output filter).
+* Read by check.py, which adds the analysis and compares the parts with the schematic.
+* R and C lines give their nodes in the order of the part's pins 1 and 2.
+.include "models/AMC1311.lib"
+.include "models/tlv9002.lib"
+.include "models/acs724_behavioural.lib"
+
+* Supplies: +5V (U1) and VDD_ISO (U4, 1.23 V x (1 + R2/R3) = 3.31 V) are ideal here.
+V5 p5v 0 DC 5
+* In a transient run VDD_ISO is lost at 100 us, for the fail-safe case.
+Viso viso gndiso DC 3.3087 PULSE(3.3087 0 100u 1u 1u 1 2)
+* The bus and the isolated ground, which the board ties to DC_BUS- (NT2) and floats.
+Vbus busp busm DC 0 AC 1
+Vnt2 gndiso busm DC 0
+Vfloat gndiso 0 DC 0
+
+* Divider and input filter
+RX1 x1 busp 665k
+RX2 x2 x1 665k
+RX3 x3 x2 665k
+RX4 x4 x3 665k
+RX5 x5 x4 665k
+RX6 vin x5 665k
+RSNS1 busm vin 20.0k
+C12 gndiso vin 100p
+
+* U3, AMC1311B: TI's model (VOUTP VOUTN VDD1 VIN SHTDN GND2 GND1 VDD2), SHTDN on GNDISO
+XU3 outp outn viso vin gndiso 0 gndiso p5v AMC1311
+
+* VREF: +5V halved, buffered by U5 (follower)
+R7 p5v vhalf 10k
+R8 vhalf 0 10k
+XU5 vhalf vref p5v 0 vref TLV9002
+
+* U6, unity-gain difference amplifier
+R5 u6p outp 3.3k
+R6 u6p vref 3.3k
+C16 vref u6p 330p
+R4 u6m outn 3.3k
+R9 a2 u6m 3.3k
+C19 u6m a2 330p
+XU6 u6p u6m p5v 0 a2 TLV9002
+
+* Current channel: 1 A of Ip is 1 A into IP+
+Ip 0 ipp DC 0 AC 1
+Ripn ipn 0 1m
+XU2 ipp ipn p5v 0 filt viout ACS724_BEH
+C22 0 filt 1n
+R1 a0 viout 1k
+C5 0 a0 1n
+
+* Copy of the U6 stage with an ideal differential drive (its own pole, without the
+* divider's and the AMC1311's)
+Vd200 d200 0 DC 1 AC 1
+Vcm200 cm200 0 DC 1.44
+Ep200 outp200 cm200 d200 0 0.5
+En200 outn200 cm200 d200 0 -0.5
+Vref200 vref200 0 DC 2.5
+R205 u6p200 outp200 3.3k
+R206 u6p200 vref200 3.3k
+C216 vref200 u6p200 330p
+R204 u6m200 outn200 3.3k
+R209 a2200 u6m200 3.3k
+C219 u6m200 a2200 330p
+XU206 u6p200 u6m200 p5v 0 a2200 TLV9002

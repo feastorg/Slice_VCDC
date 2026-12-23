@@ -1,0 +1,341 @@
+# Expected behaviour of the VCDC front ends, worked by hand from the schematic and the
+# datasheets: AMC1311 SBAS786C, TLV9001 SBOS833R, ACS724 (docs/).
+#
+# Voltage channel. Divider RX1-RX6 (6 x 665k = 3.99 M) over RSNS1 (20.0k):
+#   VIN = Vbus x 20.0k / 4.010 M = Vbus / 200.5   (sheet note, isolated_dc_voltage_sensor)
+# seen from the AMC1311 as 3.99 M || 20.0k = 19.900k.
+# AMC1311: gain 1 around VCMout = 1.44 V. U5 follows +5V x R8 / (R7 + R8) = 2.5 V = VREF.
+# U6 is a difference amplifier with R4 = R5 = R6 = R9 = 3.3k:
+#   A2 = (VOUTP - VOUTN) + VREF = Vbus / 200.5 + 2.5 V.
+#
+# TI's AMC1311 model (sbam385) is the base grade: it carries that grade's typical +0.4 % gain
+# error, and the board has the B grade (0.05 % typ, 0.2 % max). So the limits on what
+# passes through it are the base grade's 25 C maxima, 1 % gain and 9.9 mV offset. The board does
+# better: 0.2 % and 1.5 mV.
+# The TLV9001's VOS is 1.6 mV max: once through U5, twice through U6 (noise gain 2).
+#   atol of A2 = 9.9 mV + 1 % x VIN + 1.6 mV + 3.2 mV
+# TI has no TLV9001 model of its own; the TLV9002 model is the same amplifier, two to a package.
+
+mirrors = [
+  "RX1", "RX2", "RX3", "RX4", "RX5", "RX6", "RSNS1", "C12",
+  "R4", "R5", "R6", "R7", "R8", "R9", "C16", "C19",
+  "R1", "C5", "C22",
+  "R204=R4", "R205=R5", "R206=R6", "R209=R9", "C216=C16", "C219=C19",
+]
+
+# Pins in the order of the X line's nodes.
+[ic.U3]
+value = "AMC1311BDWVR"
+pins = ["7", "6", "1", "2", "3", "5", "4", "8"]
+
+[ic.U5]
+value = "TLV9001IDCK"
+pins = ["1", "3", "5", "2", "4"]
+
+[ic.U6]
+value = "TLV9001IDCK"
+pins = ["1", "3", "5", "2", "4"]
+
+[ic.U206]
+ref = "U6"
+value = "TLV9001IDCK"
+pins = ["1", "3", "5", "2", "4"]
+
+[ic.U2]
+value = "ACS724xLCTR-50AB"
+pins = ["1", "3", "8", "5", "6", "7"]
+
+# ---- Voltage channel, DC: the bus swept past the design's 400 V to the AMC1311's clipping.
+[[case]]
+name = "volt"
+analysis = ".dc Vbus 0 560 5"
+vectors = ["let vdiff = v(outp) - v(outn)"]
+
+# VIN at 0 V: the input bias current into the pin through 19.900k. IIB is 3.5 nA typ at
+# VDD1 = 5 V, but VDD_ISO is 3.31 V here, where Figure 7-10 reads 2.0 nA (+/-0.3 nA off the
+# chart): -39.8 uV, 8 mV of bus. (At the 15 nA max: 0.30 mV, 60 mV of bus.)
+[[measure]]
+case = "volt"
+name = "vin_0"
+meas = "find v(vin) at=0"
+expect = -39.8e-6
+rtol = 0.15
+
+# 60 V (r1's rating): 60 / 200.5 = 299.25 mV. rtol: 0.30 mV of bias current / 299.25 mV
+[[measure]]
+case = "volt"
+name = "vin_60"
+meas = "find v(vin) at=60"
+expect = 0.29925
+rtol = 0.001
+
+# 400 V: 1.99501 V; the bias current (0.30 mV max) and RIN = 1 Gohm (0.04 mV)
+[[measure]]
+case = "volt"
+name = "vin_400"
+meas = "find v(vin) at=400"
+expect = 1.99501
+rtol = 0.0002
+
+# AMC1311 differential output: = VIN, within 1 % + 9.9 mV
+[[measure]]
+case = "volt"
+name = "vdiff_0"
+meas = "find vdiff at=0"
+expect = 0
+atol = 0.0099
+
+[[measure]]
+case = "volt"
+name = "vdiff_60"
+meas = "find vdiff at=60"
+expect = 0.29925
+atol = 0.0129
+
+[[measure]]
+case = "volt"
+name = "vdiff_400"
+meas = "find vdiff at=400"
+expect = 1.99501
+atol = 0.0299
+
+# Output common mode: 1.44 V, 1.39 .. 1.49 V (VCMout)
+[[measure]]
+case = "volt"
+name = "outp_0"
+meas = "find v(outp) at=0"
+min = 1.39
+max = 1.49
+
+# Clipping: the output stops at 2.49 V differential (VCLIPout, typ only, so 2 %), which the
+# datasheet reaches at 2.516 V in (VClipping), 504 V of bus.
+[[measure]]
+case = "volt"
+name = "vdiff_clip"
+meas = "max vdiff"
+expect = 2.49
+rtol = 0.02
+
+# VREF: 2.5 V, within U5's 1.6 mV
+[[measure]]
+case = "volt"
+name = "vref_400"
+meas = "find v(vref) at=400"
+expect = 2.5
+atol = 0.0016
+
+# A2 at 0, 60 and 400 V
+[[measure]]
+case = "volt"
+name = "a2_0"
+meas = "find v(a2) at=0"
+expect = 2.5
+atol = 0.0147
+
+[[measure]]
+case = "volt"
+name = "a2_60"
+meas = "find v(a2) at=60"
+expect = 2.79925
+atol = 0.0177
+
+[[measure]]
+case = "volt"
+name = "a2_400"
+meas = "find v(a2) at=400"
+expect = 4.49501
+atol = 0.0347
+
+# The top of the sweep must stay inside U6's swing, 20 mV from the rail (10 k, max), and
+# the Nano's 5 V: 2.5 + 2.49 = 4.99 V, so U6 may touch its own ceiling here. Printed only.
+[[measure]]
+case = "volt"
+name = "a2_max"
+meas = "max v(a2)"
+
+# ---- High side unpowered: the AMC1311's fail-safe output, -2.5 V or lower differential
+# (VFAILSAFE), puts A2 at 2.5 - 2.5 = 0 V: at most U6's 20 mV swing limit plus 4.8 mV of offsets.
+# The sheet says "V_ADC = 0V".
+# Viso falls to 0 at 100 us, with 60 V on the bus.
+[[case]]
+name = "failsafe"
+alter = ["alter vbus dc = 60"]
+analysis = ".tran 1u 600u"
+vectors = ["let vdiff = v(outp) - v(outn)"]
+
+[[measure]]
+case = "failsafe"
+name = "a2_before"
+meas = "find v(a2) at=90u"
+expect = 2.79925
+atol = 0.0177
+
+[[measure]]
+case = "failsafe"
+name = "vdiff_failsafe"
+meas = "find vdiff at=590u"
+max = -2.5
+
+[[measure]]
+case = "failsafe"
+name = "a2_failsafe"
+meas = "find v(a2) at=590u"
+max = 0.025
+
+# ---- Voltage channel, AC about 200 V.
+[[case]]
+name = "volt_ac"
+alter = ["alter vbus dc = 200"]
+analysis = ".ac dec 100 10 1meg"
+vectors = ["let nin = abs(v(vin)) * 200.5", "let nout = abs(v(a2)) * 200.5"]
+
+# Divider: 1 / 200.5 at 10 Hz
+[[measure]]
+case = "volt_ac"
+name = "vin_gain"
+meas = "find nin at=10"
+expect = 1.0
+rtol = 0.001
+
+# Input pole: C12's 100 pF alone gives 1 / (2 pi x 19.900k x 100p) = 80.0 kHz; the
+# AMC1311's own 7 pF (CIN, typ) is in parallel: 74.7 kHz
+[[measure]]
+case = "volt_ac"
+name = "vin_f3db"
+meas = "when nin=0.70711 fall=1"
+expect = 74744
+rtol = 0.03
+
+# Bus to A2: 1 within the 1 % gain error
+[[measure]]
+case = "volt_ac"
+name = "a2_gain"
+meas = "find nout at=10"
+expect = 1.0
+rtol = 0.01
+
+# Bus to A2, all poles together (divider, AMC1311 and U6). Printed only: the AMC1311B is
+# faster (275 kHz typ) than the modelled base grade (220 kHz typ).
+[[measure]]
+case = "volt_ac"
+name = "a2_f3db"
+meas = "when nout=0.70711 fall=1"
+
+# ---- U6's stage alone (the 200 copy, ideal +/-0.5 V drive around 1.44 V).
+[[case]]
+name = "u6_ac"
+analysis = ".ac dec 100 10 1meg"
+vectors = ["let zr = abs((v(a2200) - v(u6m200)) / (v(u6m200) - v(outn200)))"]
+
+# Gain R9 / R4 = 1
+[[measure]]
+case = "u6_ac"
+name = "u6_gain"
+meas = "find vm(a2200) at=10"
+expect = 1.0
+rtol = 0.001
+
+# R9 || C19 over R4, from the voltages across them, so U6's own bandwidth does not enter:
+# 1 / (2 pi x 3.3k x 330p) = 146.1 kHz
+[[measure]]
+case = "u6_ac"
+name = "r9c19_f3db"
+meas = "when zr=0.70711 fall=1"
+expect = 146148
+rtol = 0.01
+
+# The stage's own -3 dB point is lower. By hand, with the TLV9001's 1 MHz gain-bandwidth (typ) as
+# one pole at a noise gain of 1 + Z9 / R4: 123.8 kHz, or 126.6 kHz with its 1.2 k open-loop
+# output impedance. TI's model gives 130.9 kHz (ngspice 44.2). Printed only: both rest on typicals.
+[[measure]]
+case = "u6_ac"
+name = "u6_f3db"
+meas = "when vm(a2200)=0.70711 fall=1"
+
+# ---- Current channel, DC: VIOUT = 2.5 V + 40 mV/A x Ip (ACS724-50AB at 5 V), R1 carries no
+# current. rtol 0.2 %: the sensor is a behavioural source without its error (2 % max, 25 C up).
+[[case]]
+name = "curr"
+analysis = ".dc Ip -60 60 1"
+
+[[measure]]
+case = "curr"
+name = "a0_0a"
+meas = "find v(a0) at=0"
+expect = 2.5
+rtol = 0.002
+
+# +/-10 A, r1's rating: 2.5 +/- 0.4 V
+[[measure]]
+case = "curr"
+name = "a0_p10a"
+meas = "find v(a0) at=10"
+expect = 2.9
+rtol = 0.002
+
+[[measure]]
+case = "curr"
+name = "a0_m10a"
+meas = "find v(a0) at=-10"
+expect = 2.1
+rtol = 0.002
+
+# +/-50 A, the sensor's range: 2.5 +/- 2.0 V
+[[measure]]
+case = "curr"
+name = "a0_p50a"
+meas = "find v(a0) at=50"
+expect = 4.5
+rtol = 0.002
+
+[[measure]]
+case = "curr"
+name = "a0_m50a"
+meas = "find v(a0) at=-50"
+expect = 0.5
+rtol = 0.002
+
+# Beyond the range the sensor saturates 0.3 V inside each rail, still inside the ADC's 0-5 V
+[[measure]]
+case = "curr"
+name = "a0_max"
+meas = "max v(a0)"
+expect = 4.7
+rtol = 0.002
+
+[[measure]]
+case = "curr"
+name = "a0_min"
+meas = "min v(a0)"
+expect = 0.3
+rtol = 0.002
+
+# ---- Current channel, AC.
+[[case]]
+name = "curr_ac"
+analysis = ".ac dec 100 10 1meg"
+vectors = ["let rc = abs(v(a0) / v(viout))", "let fil = abs(v(filt)) / 40m", "let na = abs(v(a0)) / 40m"]
+
+# R1 / C5: 1 / (2 pi x 1k x 1n) = 159.2 kHz
+[[measure]]
+case = "curr_ac"
+name = "r1c5_f3db"
+meas = "when rc=0.70711 fall=1"
+expect = 159155
+rtol = 0.02
+
+# At the FILTER pin: C22 on the internal 1.8 k, 88.4 kHz, with the sensor's own 120 kHz
+[[measure]]
+case = "curr_ac"
+name = "filt_f3db"
+meas = "when fil=0.70711 fall=1"
+expect = 65215
+rtol = 0.02
+
+# At A0, all three poles: 1 / ((1 + jf/120k)(1 + jf/88.4k)(1 + jf/159.2k)) = 0.7071 at 58.0 kHz
+[[measure]]
+case = "curr_ac"
+name = "a0_f3db"
+meas = "when na=0.70711 fall=1"
+expect = 58030
+rtol = 0.02
