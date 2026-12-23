@@ -604,6 +604,32 @@
 				)
 			)
 		)
+		(property "MPN" "A000005"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3312ef4b-0216-455b-9f12-054aeb26cdce")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e70cf35-9d0a-452d-a7a2-56516c997df9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Arduino*Nano*")
 		(path "/00000000-0000-0000-0000-00005fcad89b")
 		(sheetname "/")
@@ -1335,6 +1361,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7bc8d4e8-565c-4666-995d-880b76729ec6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "PPTC101LGBN-RC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "44a8e321-11d5-419b-b1af-7688029d914c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d4fe378-c367-4da9-b7cc-744db5cf14d6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2642,6 +2694,32 @@
 				)
 			)
 		)
+		(property "MPN" "WS2812B-4020"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19c959a5-5695-4d1a-8f90-16e761bcc433")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c01d59f-1f74-4178-afb7-153a8e10a0f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/5ccc19f9-5973-4c59-b7b0-807c4913baf4")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
@@ -2920,6 +2998,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "173a65ee-8a88-48e1-97b8-f760f69e1c96")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "2606-1104/010-000"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1686d23d-d602-4850-a8c4-b9cfa2533140")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4ff29458-86fb-4d73-aac2-4882a7028446")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3503,6 +3607,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "AMC1311BDWVR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "77326f3c-0093-4019-a23c-2ce2b3c343e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C783598"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f8877449-b4b1-4117-8980-d878ee2cfa73")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "DWV0008A")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/cf5e95c8-a511-4880-8be4-75f2ac50963a")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -4009,6 +4141,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "0603WAF1692T5E"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9e06f14a-aae1-457d-8d2c-09e8a3e2343f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C25954"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6bca778b-5c76-4ff6-b52c-a0c0ba4af8c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/1cf6ba3a-3bd0-497e-abbc-83078e38e81e")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -4313,11 +4473,25 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0805FR-071KL"
+		(property "MPN" "0805W8F1001T5E"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0469e0fd-fa47-41c0-8ce2-f14101848a35")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C17513"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ffba44f3-7179-41f4-aae2-83f978399a84")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4532,6 +4706,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "82f4f9e8-40de-471b-9b95-74dfc40f6aa1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d79afc78-98b8-4faa-87ba-720d66b13bc6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/37507c1f-82f7-4209-89a4-6ace0c4559f9")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -4737,11 +4939,25 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C0805C331J5GACTU"
+		(property "MPN" "CC0805JRNPO9BN331"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b0ed23a1-58e6-4836-883b-c3f80423fa10")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C107116"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9c8fae89-24a5-4082-96e5-a5a12707bbe0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4955,6 +5171,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "CL10C101JB8NNNC"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "16292fd2-5e00-42de-8651-c7bbcef08c8a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C14858"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "708f8795-9e00-4981-8b2d-57c3edd09cc3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/d2304257-516c-4749-8374-40245d9b20c8")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -5160,11 +5404,25 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C0805C102J5GACTU"
+		(property "MPN" "TCC0805COG102J500BT"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b8d11ea9-bff3-4381-8780-5d4a46c46326")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C376861"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b5404e73-65e2-400e-a79e-1bc15f03e26e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5391,6 +5649,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C488936"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "33ddcf11-66ba-49c8-a7fc-39eabcd005be")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/8fa73494-f03d-4351-b793-3a95f76dcf0f")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -5598,12 +5870,26 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216X5R1E226M160AB"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "db4764ee-f4f7-4651-acb9-f1ff5f14adfa")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C12891"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ad526960-1b4e-4c49-a4cb-535d013acc50")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5843,6 +6129,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C728651"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "98084431-6b77-4fe2-9cfa-b0d430c77d01")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/f0bc251b-b529-4e77-9702-1749faa4c71f")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -6048,11 +6348,25 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C2012X7R1E105K085AB"
+		(property "MPN" "CL21B105KBFNNNE"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b098d307-0bca-4fb7-937b-43a4c3d658b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C28323"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3b2dfffd-972f-430e-96de-a05c96963d55")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6261,6 +6575,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "700f3457-8f74-4d68-a359-413298e742a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TLV9001IDCKR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0a324494-5cf8-4d55-8d41-b6bd6a1c311c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C398362"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f9180a92-1d46-43f8-a0e4-9476eae1543a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6541,6 +6883,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e32f4ffe-f884-4588-9343-f7068fef530e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7fcd7675-3c86-4b92-92bc-bbffd338a9f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/adc73166-0e65-4385-ac43-027ec3f8246f")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -6760,6 +7130,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5f914c79-2465-4cc7-b5af-5d5d4f3635fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cd9d507e-9c3f-4e62-8c5e-ae23b013c701")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/a35943c4-7125-40e0-a7a0-aef6940512c3")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -6958,6 +7356,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "fd8c02a2-033c-41f9-a065-0a3ce8b26e64")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "AP63205WU-7"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f1e2368e-f0ae-422c-9d2c-c13e5740445b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C2071056"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b54f5cbb-2bb1-4419-8f10-893fa4f25ba9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7563,6 +7989,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "TCC0603X7R105K250CT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2aa471e2-b180-4bef-b906-1a6c9ed988e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C380328"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bef4a048-89bd-49b2-b367-f53db4c0e2bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/49929648-3e86-47c7-ace6-5503cfa5c9bf")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -7760,6 +8214,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "97d91f6c-b63f-461b-8a70-12abc21fa2d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "ACS724LLCTR-50AB-T"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bb06ed5a-4a0e-4b46-b18e-744ab567efaa")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "hand"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fdd77e67-674c-4c0e-8d55-7d3c0495dc33")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8074,6 +8556,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C728651"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "786644ff-c7d1-437b-809a-c28a3222c9e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/5a87dac9-ef16-4c94-9a07-76ed4de81e65")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -8274,6 +8770,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "21c273c0-57ee-4a52-ad29-5a5848b5ac78")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "TLV9001IDCKR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "694f5828-a5f3-4b26-b2ac-0e2dfb97db6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C398362"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c3667726-8dbd-4fb2-b1a2-b9f27458d616")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8567,6 +9091,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C110775"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cbd216f4-d734-42fe-b407-03e54cbf1bb5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/87afcef9-d7ef-4474-b9e7-64b8c20143d0")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -8781,6 +9319,34 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "GRM1885C1H103JA01D"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6b2dd64f-fc64-4277-bba4-993186ca2470")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C85973"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b69511dd-becc-4ca3-b709-ca7591333a87")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -9005,6 +9571,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6b19f779-4d20-403a-a42d-75fad10e2890")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C96446"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "010bc327-aab0-44db-a2e8-c7067c7b51c0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/ec8b4d17-2bd4-4e63-9070-a277eee5a6a6")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -9223,6 +9817,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C488936"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3b75dd06-a840-4cd5-a357-deff04c9d557")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/dd0ecdb7-327f-4a82-bfed-4f66d824ce78")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -9428,11 +10036,25 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C0805C331J5GACTU"
+		(property "MPN" "CC0805JRNPO9BN331"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "ce41f5d3-c5a8-4d3d-98bb-ab5f35eb90ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C107116"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "805780d6-4310-471b-a325-8a1603ebec1d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9659,6 +10281,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fd5242e1-f2ce-4373-a939-3547c54ca406")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/f456ee1f-15f3-4117-a2ec-6466a2836d1c")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -9864,11 +10500,25 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C0805C102J5GACTU"
+		(property "MPN" "TCC0805COG102J500BT"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "de701b97-7e48-435b-87e1-4a404c42d59e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C376861"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5931bc99-cdb7-44e8-804b-cbc9dd100bb1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10095,6 +10745,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C488936"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "98089f66-d27c-415f-b5c7-839d350e89b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/726e4ac5-bec0-4a98-ba04-902503e706ee")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -10313,6 +10977,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8b3f44f4-3d56-4c31-9f51-2d9e76b53f9d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/7f0165b3-fe50-4e93-a2a4-03e114dfa2b0")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -10520,12 +11198,26 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CC1206KRX7R9BB104"
+		(property "MPN" "CL31B104KBCNNNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "86b0bf3b-2c3a-4b92-8bc7-3437df973dc4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C24497"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "23a6ccf3-3973-4c4b-85cd-2a0c4f9a85e4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10744,6 +11436,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "d92d4385-d3d7-4f60-be14-4df9d8510423")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C488936"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "93d63a8c-4889-421b-9a04-9d686612b3b4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10971,6 +11677,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "GRM1885C1H103JA01D"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1beeb009-886f-430e-9f92-d7f174988451")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C85973"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "79f27f79-234f-422c-ac53-65783db6d2f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/3d2191f9-b96d-4152-927e-3c5ffd9dc7d7")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -11187,11 +11921,25 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0805FR-071KL"
+		(property "MPN" "0805W8F1001T5E"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "c6a5f27e-823f-44da-b433-3a7f18e6934d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C17513"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7afd5307-3f0f-49c8-8b58-b7024b9084db")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11355,11 +12103,25 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0805FR-07100KL"
+		(property "MPN" "0805W8F1003T5E"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e2ed4a3f-b026-461e-893a-4bccf29c46c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C149504"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e0900a9a-f5d1-4141-a954-8b3978bbf125")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11514,12 +12276,26 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216X5R1C226M160AB"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3e7fdb59-77d8-43f7-933c-2c575a8bac08")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C12891"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4bf491ac-0c78-47a6-bad2-5e8af106b01e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11747,6 +12523,34 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fe13887a-7486-443e-a52a-6d831dee2b16")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4cf0d813-86c3-4c38-8a36-3733e4e141dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/5a39ac4d-b5e0-45d5-b73a-9e6828ca3460")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -11954,12 +12758,26 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216X5R1C226M160AB"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a6818cc1-560c-4e76-8336-2c81c3e3e755")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C12891"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "898ecbc9-1f0a-4782-b229-df25d9f0ac3f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12199,6 +13017,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C728651"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d1400b62-118d-45ca-bd92-487e313837f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/b7c47f64-4d8c-4e32-bb6f-079f8bd58a94")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -12429,6 +13261,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "350a9c63-4e79-4c93-b664-c81aad9baf72")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/b137fe27-21c3-412b-889d-cfbfb33f14c8")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
@@ -12578,6 +13424,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "f38ded28-9a43-4124-bd5e-f3fa1c368858")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "072dc54d-0220-42e7-a888-2ffd71cd67a2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12903,6 +13763,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C488936"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2ccf06a3-bf23-484d-8edd-f537ded15b3b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/70860f4f-a677-4b8c-aaff-2d9563fdb483")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -13117,6 +13991,34 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "242ea1a1-bd82-4273-b32a-4cf32c1b698d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C96446"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d6d31c0f-1ac6-42cc-8441-8c35a83b74ef")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -13343,6 +14245,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C2045343"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e99d1dc8-6bf9-4def-bc73-5d584eac95a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/aa9de001-57be-438d-986c-720fcbdf25a1")
 		(sheetname "/")
@@ -13553,6 +14469,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "831e672d-081a-456b-a549-2582200854b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C488936"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "296ed956-7e16-4e39-a1fd-9b4dec1fe638")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13793,6 +14723,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C110775"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6d0a0825-304f-4392-b4bb-a61bed3d262a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/8da3cede-67f3-4838-8b06-18ce3875a20a")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -13991,6 +14935,34 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2608b9c0-4f06-424b-aadf-f8e10f898d32")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "ADUM5010ARSZ-RL7"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "90925f45-5037-4e16-a607-9b45b77c2d7a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C122573"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "563b98c1-f4ea-4a29-815b-e276b9334fe3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15373,6 +16345,20 @@
 				(justify mirror)
 			)
 		)
+		(property "LCSC" "C728651"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bb7f9eaf-320f-4923-b288-5034243ceb78")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/78aa2bdd-0100-4a0d-9a5e-97e57d8c85b9/1c53743c-74e5-447f-9996-1cb35e165dca")
 		(sheetname "/Isolated DC Voltage Sensor1/")
@@ -15583,6 +16569,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7a88f225-4e3d-4add-aa41-63d9cdf78f41")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C114940"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c074548e-3f07-42f1-abfa-4a2739ba765f")
 			(effects
 				(font
 					(size 1.27 1.27)

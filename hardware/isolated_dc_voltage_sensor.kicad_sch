@@ -4379,6 +4379,28 @@
 				)
 			)
 		)
+		(property "MPN" "TLV9001IDCKR"
+			(at 245.11 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C398362"
+			(at 245.11 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "eda6be3d-eda3-4e49-b608-c7af54c758b8")
 		)
@@ -4492,6 +4514,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C728651"
+			(at 210.82 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "07728744-f19a-47fe-bf09-72287d36d88f")
 		)
@@ -4582,6 +4615,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1692T5E"
+			(at 102.87 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25954"
+			(at 102.87 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f431652b-fd63-4a8a-8bef-2bc15f77a2dd")
 		)
@@ -4661,7 +4716,18 @@
 				)
 			)
 		)
-		(property "MPN" "C2012X7R1E105K085AB"
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 234.95 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
 			(at 234.95 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4741,6 +4807,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 106.68 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 106.68 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 106.68 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -4843,6 +4931,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM1885C1H103JA01D"
+			(at 125.73 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C85973"
+			(at 125.73 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "911c0636-b785-4547-a829-a0e8f5624e63")
 		)
@@ -4912,6 +5022,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 91.44 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TCC0603X7R105K250CT"
+			(at 91.44 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C380328"
 			(at 91.44 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -5011,6 +5143,28 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 107.95 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 107.95 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e3c51d1b-ea23-495e-9729-942e3f7eb761")
 		)
@@ -5102,6 +5256,17 @@
 			)
 		)
 		(property "MPN" "RT0805BRD073K3L"
+			(at 191.77 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C728651"
 			(at 191.77 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -5282,6 +5447,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C488936"
+			(at 39.37 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "795a8c82-5d16-498a-b013-c006efc485fd")
 		)
@@ -5362,6 +5538,17 @@
 			)
 		)
 		(property "MPN" "RC1206FR-07665KL"
+			(at 39.37 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C488936"
 			(at 39.37 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -5462,6 +5649,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 250.19 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5488896c-4345-4b0c-a3d7-987e7bd74e74")
 		)
@@ -5532,6 +5730,28 @@
 			)
 		)
 		(property "Description" "Low-power, Rail-to-Rail, 1MHz Operational Amplifier, SOT-353"
+			(at 227.33 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV9001IDCKR"
+			(at 227.33 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C398362"
 			(at 227.33 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -5634,6 +5854,28 @@
 		)
 		(property "Specs" "C0G"
 			(at 192.532 65.024 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H103JA01D"
+			(at 187.96 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C85973"
+			(at 187.96 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5746,6 +5988,17 @@
 				(justify left)
 			)
 		)
+		(property "LCSC" "C110775"
+			(at 237.49 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d4330a59-eb9e-4e66-9ed5-453a8d9985ae")
 		)
@@ -5849,6 +6102,17 @@
 				(justify left)
 			)
 		)
+		(property "LCSC" "C110775"
+			(at 237.49 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "216af1a7-646f-4731-85fc-8d4a6c31652d")
 		)
@@ -5928,7 +6192,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0805C331J5GACTU"
+		(property "MPN" "CC0805JRNPO9BN331"
+			(at 200.66 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107116"
 			(at 200.66 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6019,6 +6294,17 @@
 			)
 		)
 		(property "MPN" "RC1206FR-07665KL"
+			(at 39.37 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C488936"
 			(at 39.37 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -6121,6 +6407,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 115.57 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 115.57 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "bb6d7325-3494-4815-87b5-833f1e4a155f")
 		)
@@ -6201,6 +6509,17 @@
 			)
 		)
 		(property "MPN" "RC1206FR-07665KL"
+			(at 39.37 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C488936"
 			(at 39.37 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -6294,6 +6613,28 @@
 		)
 		(property "Specs" "X5R"
 			(at 202.946 65.278 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 198.12 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 198.12 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6405,6 +6746,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C728651"
+			(at 246.38 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3e034d43-3825-4c07-bb58-0d7b8e3dadda")
 		)
@@ -6497,6 +6849,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 97.79 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
+			(at 97.79 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "1df246dc-60ef-4a5c-b505-411f6cc0a039")
 		)
@@ -6569,6 +6943,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 156.21 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AMC1311BDWVR"
+			(at 156.21 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C783598"
 			(at 156.21 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6676,6 +7072,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C101JB8NNNC"
+			(at 121.92 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14858"
+			(at 121.92 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "1f4978d1-f8b6-4510-83d5-66fb296d644a")
 		)
@@ -6755,7 +7173,18 @@
 				)
 			)
 		)
-		(property "MPN" "C0805C331J5GACTU"
+		(property "MPN" "CC0805JRNPO9BN331"
+			(at 246.38 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107116"
 			(at 246.38 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -6838,6 +7267,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 179.07 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ADUM5010ARSZ-RL7"
+			(at 179.07 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C122573"
 			(at 179.07 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -6992,6 +7443,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C114940"
+			(at 39.37 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "59779b3e-b436-4822-ac38-90e414e5ed7f")
 		)
@@ -7072,6 +7534,17 @@
 			)
 		)
 		(property "MPN" "RC1206FR-07665KL"
+			(at 39.37 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C488936"
 			(at 39.37 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -7172,6 +7645,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C488936"
+			(at 39.37 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7e8e497b-0ab8-4083-a782-f850ebe801b7")
 		)
@@ -7255,6 +7739,28 @@
 		)
 		(property "Specs" "X5R"
 			(at 214.122 65.278 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 209.55 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
+			(at 209.55 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7364,6 +7870,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C728651"
+			(at 191.77 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4d12972b-8071-4d6f-a6d2-ab28ce0b9d1f")
 		)
@@ -7444,6 +7961,17 @@
 			)
 		)
 		(property "MPN" "CC0805KRX7R9BB104"
+			(at 251.46 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 251.46 146.05 0)
 			(hide yes)
 			(show_name no)
