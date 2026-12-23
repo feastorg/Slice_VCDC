@@ -1,0 +1,22 @@
+* ACS724LLCTR-50AB CURRENT SENSOR, BEHAVIOURAL - NOT A VENDOR MODEL.
+* I found no SPICE model from Allegro. Built from the ACS724 datasheet (docs/ACS724-Datasheet.pdf),
+* xLLCTR-50AB table and common electrical characteristics, VCC = 5 V:
+*   zero-current output VCC x 0.5, sensitivity 40 mV/A (typ)
+*   output saturates 0.3 V inside each rail (VOL / VOH, typ, RL = 4.7 k)
+*   bandwidth 120 kHz (typ, CL = 1 nF, CF = 0), here one pole
+*   internal filter resistance 1.8 k (typ) from the signal to the FILTER pin, so an external
+*   capacitor there adds its pole
+* It does NOT model: sensitivity and offset error (total output error +/-2 % max at 25 to
+*   150 C), nonlinearity, sensitivity against VCC, noise, slew rate, temperature, output
+*   current limits, and the 1.2 mohm of the primary conductor.
+* A replacement sensor drops in by changing the parameters.
+* Pins: IP+ IP- VCC GND FILTER VIOUT. The primary is a 0 V ammeter.
+.SUBCKT ACS724_BEH ipp ipn vcc gnd filt out sens=40m bw=120k rf=1.8k vsat=0.3
+Vip ipp ipn DC 0
+Bs s1 gnd V = V(vcc,gnd)/2 + {sens}*I(Vip)
+Rbw s1 s2 1k
+Cbw s2 gnd {1/(2*3.14159265*bw*1k)}
+Ef s3 gnd s2 gnd 1
+Rf s3 filt {rf}
+Bo out gnd V = min(max(V(filt,gnd), {vsat}), V(vcc,gnd) - {vsat})
+.ENDS

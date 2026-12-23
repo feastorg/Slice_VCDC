@@ -61,12 +61,11 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
   Voltage Reader / SLC_VCDC / G3 r1 12-2026".
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
-- Tested: no bench records.
+- Tested: no bench records. The two front ends are checked in simulation
+  (see [Use](#use)).
 - Known issues:
   [#2](https://github.com/feastorg/Slice_VCDC/issues/2) (r2: 5.3 mm
   isolation for buses above 60 V),
-  [#8](https://github.com/feastorg/Slice_VCDC/issues/8) (add a SPICE check
-  of the isolated front ends),
   [#13](https://github.com/feastorg/Slice_VCDC/issues/13) (leftovers after
   the core v1 round).
 
@@ -79,3 +78,17 @@ not match it yet, and it does not read the e-stop. Firmware for this board
 must read the e-stop (D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
 requires of a G3 board.
+
+What the Nano reads, at +5V = 5.0 V:
+
+- **A2 = 2.5 V + bus voltage / 200.5:** 2.50 V at 0 V, 2.80 V at 60 V (r1's
+  limit) and 4.50 V at 400 V, the design's full scale. One count of the
+  10-bit ADC is about 1 V of bus. A2 near 0 V means the isolated side has
+  no supply.
+- **A0 = 2.5 V + 40 mV/A:** 2.1 to 2.9 V over ±10 A (r1's limit), 0.5 to
+  4.5 V over the sensor's ±50 A. Its bandwidth is about 58 kHz.
+
+These are nominal figures from the SPICE check in `hardware/sim/`
+(`expect.toml`). Run `python3 hardware/sim/check.py` from the repo root,
+with `kicad-cli` and `ngspice` on PATH and TI's AMC1311 and TLV9002 models
+fetched as the script's header describes.

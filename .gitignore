@@ -36,3 +36,11 @@ design-block-lib-table
 # the working tree every time anyone opens the board.
 *.kicad_prl
 _gate_out/
+
+# SPICE decks and netlists written by hardware/sim/check.py
+build/
+__pycache__/
+# TI's AMC1311 and TLV9002 models: copyright TI, no permission to redistribute;
+# hardware/sim/check.py says where to get them.
+hardware/sim/models/AMC1311.lib
+hardware/sim/models/tlv9002.lib
