@@ -71,13 +71,51 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 
 ## Use
 
-Firmware: `firmware/CR10.ino`, an I2C peripheral at address 18 that reads
-A0-A3 as four current channels and prints them over serial. This board has
-one current channel on A0 and the voltage channel on A2, so the sketch does
-not match it yet, and it does not read the e-stop. Firmware for this board
-must read the e-stop (D2) with no internal pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+Firmware: `firmware/CR10.ino`, an I2C peripheral at address 18 that also prints
+its readings on serial, 115200 baud. Build it with `pio run` in `firmware/`;
+`make -C test/host` there runs its host tests, after `pio pkg install`. It has not
+run on a board.
+
+Its four channels are the Nano's A0 to A3, for example `-1.27, nan, 48.10, nan`:
+
+| Channel | Reads |
+| --- | --- |
+| 1 | the measured current in A, from A0, or `nan` when the sensor gives under 0.4 V or over 4.8 V |
+| 2, 4 | `nan`: A1 and A3 are not connected |
+| 3 | the bus voltage in V, from A2, or `nan` when the isolated side has no supply |
+
+The sketch holds D6 LOW, which turns the isolated supply on. Versions from before
+this read A2 as a current, left D6 floating, and gave the current about 5 times too
+low.
+
+An I2C read returns one little-endian float per enabled channel. A serial line such
+as `1,0,1,0` picks them; anything but four whole numbers answers `ERR`. Wait for the
+reply before the next line: when the 63-byte receive buffer has been full, the sketch
+prints `ERR: OVERRUN, input dropped` and takes nothing until the line has been idle
+for 100 ms.
+
+All four read `nan` for the first second after a start, until the first reading.
+
+**`nan` on channel 1 can mean a dead sensor or a large overcurrent.** The sensor's
+range, ±50 A, is 0.5 to 4.5 V. Under 0.4 V it has lost its supply or its output is
+shorted to GND, or more than about 52 A flows in reverse: a healthy ACS724 stops at
+about 0.3 V. Over 4.8 V its output is shorted to +5V, or the forward current is far
+out of range: the sensor stops at about 4.7 V, which reads as 55 A. An output that
+is broken off floats, and can read as any current.
+
+The default I2C address, 18, is also Slice_THRM_31855's. If both share a Loaf,
+change `I2C_ADR` in one of the two sketches and build it again.
+
+E-stop: the sketch reads D2 on every loop pass, with no internal pull-up. The board
+drives no outputs, so a stop only shows: the status LED is red while D2 is LOW, and
+green otherwise, after 25 ms HIGH. Readings go on. The state is not on serial or I2C.
+
+Watchdog: a 1 s hardware watchdog resets the Nano if the loop hangs; a loop pass
+takes about 12 ms in simulation. A reset enables all four channels again, and
+readings start after 1 s. Recovery works with the "New Bootloader" (optiboot) and
+with no bootloader. With the old one (ATmegaBOOT) the Nano may keep resetting before
+it reaches the sketch, until its power is cycled: I read that in the bootloader's
+source and have not tested it.
 
 What the Nano reads, at +5V = 5.0 V:
 
@@ -87,6 +125,10 @@ What the Nano reads, at +5V = 5.0 V:
   no supply.
 - **A0 = 2.5 V + 40 mV/A:** 2.1 to 2.9 V over ±10 A (r1's limit), 0.5 to
   4.5 V over the sensor's ±50 A. Its bandwidth is about 58 kHz.
+
+The bus voltage scale follows the Nano's 5 V, which is the ADC's reference: at 4.6 V,
+for example on USB power, a bus reads about 9 % high. The current mostly does not
+follow it, because the sensor's own output scales with the same 5 V.
 
 These are nominal figures from the SPICE check in `hardware/sim/`
 (`expect.toml`). Run `python3 hardware/sim/check.py` from the repo root,

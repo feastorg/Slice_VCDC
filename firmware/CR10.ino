@@ -1,5 +1,8 @@
 #include <Wire.h>
 #include <SPI.h>
+#include <avr/wdt.h>
+#include <bread_slice_core.h>
+#include <bsc_status_led.h>
 
 #define I2C_ADR 18 //Set this however you want
 
@@ -15,12 +18,32 @@ FLOATUNION_t RX_P3;
 FLOATUNION_t RX_P4;
 
 
+// The channels are the Nano's A0 to A3. A0 is the measured current, the ACS724's
+// 2.5 V + 40 mV/A, and A2 the bus voltage, 2.5 V + Vbus/200.5. A1 and A3 are not
+// connected and read nan. A2 is near 0 V when the isolated side has no supply,
+// and then reads nan too. So does a current sensor under CURR_MIN_V or over
+// CURR_MAX_V, -52.5 A and 57.5 A. Its range, +-50 A, is 0.5 to 4.5 V, and it
+// saturates at about 0.3 V and 4.7 V (VOL and VOH), so it is dead or shorted, or
+// the current is far out of range.
 #define CURR1 A0
-#define CURR2 A1
-#define CURR3 A2
-#define CURR4 A3
+#define VOLT1 A2
+#define ISO_DIS 6 //the isolated supply's power-disable input: LOW = on
 
-double CH1, CH2, CH3, CH4;
+const double COUNT_V = 5.0/1023; //volts per ADC count, at +5V = 5.0 V
+const double CURR_MIN_V = 0.4;
+const double CURR_MAX_V = 4.8;
+
+// Bus e-stop, LOW = stop. No internal pull-up: it would hold an open line at
+// run. The board drives no outputs, so a stop only shows on the status LED.
+bsc::EStop estop(2, bsc::EStop::NoPullUp);
+bsc::StatusLed statusLed; // D1 on D5
+
+// requestEvent() reads the values and the enables in the I2C interrupt, so they
+// are written with interrupts off, all four together: else a reply could carry
+// half of a number, or halves of two readings.
+// They read nan until the first reading, as an I2C read can come during the
+// boot second.
+double CH1 = NAN, CH2 = NAN, CH3 = NAN, CH4 = NAN;
 
 //Default all channels enabled
 int CH1_T = 1;
@@ -28,41 +51,62 @@ int CH2_T = 1;
 int CH3_T = 1;
 int CH4_T = 1;
 
-String inputString = "";         // a String to hold incoming data
-boolean stringComplete = false;  // whether the string is complete
+const unsigned long RX_IDLE_MS = 100;
+char line[32];           // the serial line in hand
+byte lineLen = 0;        // stops at sizeof line, which marks a line too long
+bool rxOverrun = false;  // dropping input until the line is idle
 
 void setup() {
-  // put your setup code here, to run once:
+  // The flag of a watchdog reset keeps the watchdog on, at 16 ms, whatever
+  // wdt_disable() does. Without a bootloader nothing else clears it.
+  MCUSR = 0;
+  wdt_disable();
+  digitalWrite(ISO_DIS, LOW);
+  pinMode(ISO_DIS, OUTPUT);
+  estop.begin();
+  statusLed.begin();
+  statusLed.set(bsc::StatusLed::Boot);
   Wire.begin(I2C_ADR);                // join i2c bus with address #8
   //Wire.onReceive(receiveEvent); // register event
   Wire.onRequest(requestEvent); // register event
 
-  inputString.reserve(50);
-
   Serial.begin(115200);
 
   while (!Serial) delay(1); // wait for Serial on Leonardo/Zero, etc
-  delay(500);
-
+  bsc::bootWait(estop, 1000, nullptr);
+  wdt_enable(WDTO_1S); // a loop pass takes about 12 ms
 }
 
 void loop() {
+  wdt_reset();
+  estop.poll(millis());
+  statusLed.set(bsc::StatusLed::stateFor(estop.asserted(), false));
+
+  pollOverrun();
+  if (!rxOverrun) {
+    pollSerial();
+  }
 
   //Add some way to read and save 'Zero' current for each channel?
   
   int filterStrength = 50;
-  //Read in all current values, low-pass 'em
+  //Read both channels, low-pass 'em
+  long currSum = 0, voltSum = 0;
   for(int i=0; i<filterStrength; i++){
-    CH1 += analogRead(CURR1);
-    CH2 += analogRead(CURR2);
-    CH3 += analogRead(CURR3);
-    CH4 += analogRead(CURR4);
+    currSum += analogRead(CURR1);
+    voltSum += analogRead(VOLT1);
   }
 
-  CH1 = ((CH1/filterStrength)*0.0244379275)-12.4;
-  CH2 = ((CH2/filterStrength)*0.0244379275)-12.4;
-  CH3 = ((CH3/filterStrength)*0.0244379275)-12.4;
-  CH4 = ((CH4/filterStrength)*0.0244379275)-12.4;
+  double volts = voltSum*COUNT_V/filterStrength;
+  double currVolts = currSum*COUNT_V/filterStrength;
+  double amps = currVolts < CURR_MIN_V || currVolts > CURR_MAX_V ? NAN : (currVolts - 2.5)/0.040;
+  double busVolts = volts < 1.25 ? NAN : (volts - 2.5)*200.5;
+  noInterrupts();
+  CH1 = amps;
+  CH2 = NAN;
+  CH3 = busVolts;
+  CH4 = NAN;
+  interrupts();
 
   //Print em
   Serial.print(CH1); 
@@ -83,12 +127,6 @@ void loop() {
   //Serial.println(CH4_T);
 
 
-
-  if (stringComplete) {
-    // clear the string:
-    inputString = "";
-    stringComplete = false;
-  }
 
   //delay(1000);
 }
@@ -115,7 +153,6 @@ void receiveEvent(int howMany) {
     }
     ByteCount++;
   }
-  stringComplete = true;
   CH1_T = RX_P1.number;
   CH2_T = RX_P2.number;
   CH3_T = RX_P3.number;
@@ -162,27 +199,86 @@ void requestEvent() {
 }
 
 
-// This needs to be changed to I2C stuff?
-void serialEvent() {
+// A full receive buffer may have lost bytes, and what is left can join up into
+// a line that was never sent. So nothing from before the line has been idle for
+// RX_IDLE_MS is used, and the channel enables stay as they are: the sketch
+// drives no outputs. The core gives no sign of a loss, but the buffer stays
+// full until it is read, so this runs every pass.
+void pollOverrun() {
+  static unsigned long lastRx = 0;
+  if (!rxOverrun) {
+    if (Serial.available() < SERIAL_RX_BUFFER_SIZE - 1) {
+      return;
+    }
+    rxOverrun = true;
+    lineLen = 0;
+    Serial.println(F("ERR: OVERRUN, input dropped"));
+    lastRx = millis();
+  }
   while (Serial.available()) {
-    // get the new byte:
-    char inChar = (char)Serial.read();
-    // add it to the inputString:
-    inputString += inChar;
-    // if the incoming character is a newline, set a flag so the main loop can
-    // do something about it:
-    if (inChar == '\n') {
-      stringComplete = true;
+    Serial.read();
+    lastRx = millis();
+  }
+  if (millis() - lastRx >= RX_IDLE_MS) {
+    rxOverrun = false;
+  }
+}
 
-      CH1_T = inputString.substring(0).toInt();
-      Serial.println("Got it!");
-      CH2_T = inputString.substring(2).toInt();
-      Serial.println("Got it!");
-      CH3_T = inputString.substring(4).toInt();
-      Serial.println("Got it!");
-      CH4_T = inputString.substring(6).toInt();
-      Serial.println("Got it!");
-      
+// At most one line per loop pass.
+void pollSerial() {
+  while (Serial.available()) {
+    char inChar = (char)Serial.read();
+    if (inChar == '\r') {
+      continue;
+    }
+    if (inChar != '\n') {
+      if (lineLen < sizeof line) {
+        line[lineLen++] = inChar;
+      }
+      continue;
+    }
+    bool fits = lineLen < sizeof line;
+    if (fits) {
+      line[lineLen] = '\0';
+    }
+    lineLen = 0;
+    if (!fits || !handleLine()) {
+      Serial.println(F("ERR: want 1,1,0,1"));
+    }
+    return;
+  }
+}
+
+// "1,1,0,1": 0 disables a channel in I2C reads and another number enables it.
+// Anything but four whole numbers is refused and changes nothing.
+bool handleLine() {
+  long v[4];
+  char *rest = line;
+  for (byte i = 0; i < 4; i++) {
+    if (!rest) {
+      return false;
+    }
+    char *field = rest;
+    rest = strchr(field, ',');
+    if (rest) {
+      *rest++ = '\0';
+    }
+    if (!bsc::parseLong(field, -32768, 32767, &v[i])) {
+      return false;
     }
   }
+  if (rest) {
+    return false;
+  }
+
+  noInterrupts();
+  CH1_T = v[0];
+  CH2_T = v[1];
+  CH3_T = v[2];
+  CH4_T = v[3];
+  interrupts();
+  for (byte i = 0; i < 4; i++) {
+    Serial.println("Got it!");
+  }
+  return true;
 }
