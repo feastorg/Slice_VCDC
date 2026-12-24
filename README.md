@@ -52,7 +52,7 @@ protection against electric shock.** The parts are rated for more than the board
 | --- | --- | --- |
 | voltage side and the slice's ground side | 1.64 mm (C13 to R1); 2.21 mm between layers | ADuM5010: 5.3 mm, basic, 300 V rms. AMC1311B: 8.5 mm, reinforced |
 | current path and the slice's ground side | 2.94 mm (at U2) | ACS724: 4.2 mm, basic, 420 V DC |
-| current path and DC_BUS− | 5.62 mm | |
+| current path and DC_BUS− | 5.62 mm on one layer; 2.44 mm sideways between layers, through the board | |
 
 `hardware/BREAD_Slice.kicad_dru` holds these gaps in the design rule check. The fix
 for higher buses is tracked in
@@ -113,7 +113,7 @@ Its four channels are the Nano's A0 to A3, for example `-1.27, nan, 48.10, nan`:
 | --- | --- |
 | 1 | the measured current in A, from A0, or `nan` when the sensor gives under 0.4 V or over 4.8 V |
 | 2, 4 | `nan`: A1 and A3 are not connected |
-| 3 | the bus voltage in V, from A2, or `nan` when the isolated side has no supply |
+| 3 | the bus voltage in V, from A2, or `nan` when the isolated side has no supply or the bus is reversed by more than about 39 V |
 
 The sketch holds D6 LOW, which turns the isolated supply on. `BUS_RATIO` in the
 sketch must match the divider: 31.0 for RX1-RX6 of 100k, as here, or 200.5 for a
