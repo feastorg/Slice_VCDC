@@ -1,5 +1,5 @@
-// The readings, and the channel enables on serial: what is refused, and a full
-// receive buffer.
+// The readings, the channel enables on serial (what is refused, and a full
+// receive buffer), the e-stop on the status LED and the watchdog.
 #include <Arduino.h>
 #include "check.h"
 
@@ -36,10 +36,52 @@ static float channel(int i)
     return f;
 }
 
+static bool led(int r, int g)
+{
+    return bsc_host_led_frame[0] == g && bsc_host_led_frame[1] == r && bsc_host_led_frame[2] == 0;
+}
+
+static int disables;
+static unsigned long enabledAt;
+static void onDisable()
+{
+    disables++;
+    CHECK(!hostWdtOn);
+    CHECK(hostMode[6] == -1); // before anything else in setup()
+}
+static void onEnable() { enabledAt = hostMs; }
+
 int main()
 {
     hostLevel[6] = HIGH;
+    hostLevel[2] = LOW;
+    hostWdtOn = true;
+    hostOnWdtDisable = onDisable;
+    hostOnWdtEnable = onEnable;
+    hostMsStep = 1;
     setup();
+    hostMsStep = 0;
+    CHECK(disables == 1);
+    CHECK(enabledAt >= 1000 && hostWdtOn && hostWdtTimeout == WDTO_1S && hostWdtResets == 0);
+
+    // A stop held at power-up shows, a release takes 25 ms, one LOW sample is a
+    // stop, and readings go on.
+    CHECK(hostMode[2] == INPUT);
+    run(1);
+    CHECK(led(50, 0) && hostWdtResets == 1);
+    hostLevel[2] = HIGH;
+    run(20);
+    CHECK(led(50, 0));
+    run(10);
+    CHECK(led(0, 25));
+    hostLevel[2] = LOW;
+    Serial.out.clear();
+    run(1);
+    CHECK(led(50, 0) && !Serial.out.empty());
+    hostLevel[2] = HIGH;
+    run(40);
+    CHECK(led(0, 25) && hostWdtResets == 72);
+
     CHECK(hostMode[6] == OUTPUT && hostLevel[6] == LOW); // the isolated supply is on
 
     // 2.5 V is 0 A and 0 V; 40 mV/A and 200.5 V of bus per volt.
@@ -61,6 +103,23 @@ int main()
     run(1);
     CHECK(fabs(channel(0) + 9.96) < 0.01);
     CHECK(isnan(channel(2)));
+
+    // The current sensor's range ends at 0.5 V, -50 A. Under 0.4 V it has no
+    // supply, or its output is shorted to GND.
+    hostAnalog[A0] = 102;
+    run(1);
+    CHECK(fabs(channel(0) + 50.04) < 0.01);
+    hostAnalog[A0] = 82; // 0.401 V
+    run(1);
+    CHECK(fabs(channel(0) + 52.48) < 0.01);
+    for (int raw : {81, 0})
+    {
+        hostAnalog[A0] = raw;
+        Serial.out.clear();
+        run(1);
+        CHECK(isnan(channel(0)));
+        CHECK(Serial.out.substr(0, 5) == "nan, ");
+    }
 
     run(2);
     CHECK(enables(1, 1, 1, 1) && Wire.hostRead().size() == 16);

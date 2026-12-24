@@ -1,6 +1,8 @@
 #include <Wire.h>
 #include <SPI.h>
-#include <bsc_parse.h>
+#include <avr/wdt.h>
+#include <bread_slice_core.h>
+#include <bsc_status_led.h>
 
 #define I2C_ADR 18 //Set this however you want
 
@@ -19,12 +21,19 @@ FLOATUNION_t RX_P4;
 // The channels are the Nano's A0 to A3. A0 is the measured current, the ACS724's
 // 2.5 V + 40 mV/A, and A2 the bus voltage, 2.5 V + Vbus/200.5. A1 and A3 are not
 // connected and read nan. A2 is near 0 V when the isolated side has no supply,
-// and then reads nan too.
+// and then reads nan too. So does a current sensor under CURR_MIN_V, which is
+// -52.5 A, past the end of its +-50 A range (0.5 V).
 #define CURR1 A0
 #define VOLT1 A2
 #define ISO_DIS 6 //the isolated supply's power-disable input: LOW = on
 
 const double COUNT_V = 5.0/1023; //volts per ADC count, at +5V = 5.0 V
+const double CURR_MIN_V = 0.4;
+
+// Bus e-stop, LOW = stop. No internal pull-up: it would hold an open line at
+// run. The board drives no outputs, so a stop only shows on the status LED.
+bsc::EStop estop(2, bsc::EStop::NoPullUp);
+bsc::StatusLed statusLed; // D1 on D5
 
 double CH1, CH2, CH3, CH4;
 
@@ -40,8 +49,15 @@ byte lineLen = 0;        // stops at sizeof line, which marks a line too long
 bool rxOverrun = false;  // dropping input until the line is idle
 
 void setup() {
+  // The flag of a watchdog reset keeps the watchdog on, at 16 ms, whatever
+  // wdt_disable() does. Without a bootloader nothing else clears it.
+  MCUSR = 0;
+  wdt_disable();
   digitalWrite(ISO_DIS, LOW);
   pinMode(ISO_DIS, OUTPUT);
+  estop.begin();
+  statusLed.begin();
+  statusLed.set(bsc::StatusLed::Boot);
   Wire.begin(I2C_ADR);                // join i2c bus with address #8
   //Wire.onReceive(receiveEvent); // register event
   Wire.onRequest(requestEvent); // register event
@@ -49,11 +65,14 @@ void setup() {
   Serial.begin(115200);
 
   while (!Serial) delay(1); // wait for Serial on Leonardo/Zero, etc
-  delay(500);
-
+  bsc::bootWait(estop, 1000, nullptr);
+  wdt_enable(WDTO_1S); // a loop pass takes about 12 ms
 }
 
 void loop() {
+  wdt_reset();
+  estop.poll(millis());
+  statusLed.set(bsc::StatusLed::stateFor(estop.asserted(), false));
 
   pollOverrun();
   if (!rxOverrun) {
@@ -71,7 +90,8 @@ void loop() {
   }
 
   double volts = voltSum*COUNT_V/filterStrength;
-  CH1 = (currSum*COUNT_V/filterStrength - 2.5)/0.040;
+  double currVolts = currSum*COUNT_V/filterStrength;
+  CH1 = currVolts < CURR_MIN_V ? NAN : (currVolts - 2.5)/0.040;
   CH2 = NAN;
   CH3 = volts < 1.25 ? NAN : (volts - 2.5)*200.5;
   CH4 = NAN;

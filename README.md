@@ -80,7 +80,7 @@ Its four channels are the Nano's A0 to A3, for example `-1.27, nan, 48.10, nan`:
 
 | Channel | Reads |
 | --- | --- |
-| 1 | the measured current in A, from A0 |
+| 1 | the measured current in A, from A0, or `nan` when the sensor gives under 0.4 V |
 | 2, 4 | `nan`: A1 and A3 are not connected |
 | 3 | the bus voltage in V, from A2, or `nan` when the isolated side has no supply |
 
@@ -94,10 +94,20 @@ reply before the next line: when the 63-byte receive buffer has been full, the s
 prints `ERR: OVERRUN, input dropped` and takes nothing until the line has been idle
 for 100 ms.
 
-The sketch does not read the e-stop. Firmware for this board must read
-the e-stop (D2) with no internal pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+A working sensor gives 0.5 V at −50 A, the end of its range, so under 0.4 V it has
+lost its supply or its output is shorted to GND. An output that is broken off
+floats, and can read as any current.
+
+E-stop: the sketch reads D2 on every loop pass, with no internal pull-up. The board
+drives no outputs, so a stop only shows: the status LED is red while D2 is LOW, and
+green otherwise, after 25 ms HIGH. Readings go on. The state is not on serial or I2C.
+
+Watchdog: a 1 s hardware watchdog resets the Nano if the loop hangs; a loop pass
+takes about 12 ms in simulation. A reset enables all four channels again, and
+readings start after 1 s. Recovery works with the "New Bootloader" (optiboot) and
+with no bootloader. With the old one (ATmegaBOOT) the Nano may keep resetting before
+it reaches the sketch, until its power is cycled: I read that in the bootloader's
+source and have not tested it.
 
 What the Nano reads, at +5V = 5.0 V:
 
