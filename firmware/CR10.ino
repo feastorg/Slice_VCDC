@@ -19,7 +19,7 @@ FLOATUNION_t RX_P4;
 
 
 // The channels are the Nano's A0 to A3. A0 is the measured current, the ACS724's
-// 2.5 V + 40 mV/A, and A2 the bus voltage, 2.5 V + Vbus/200.5. A1 and A3 are not
+// 2.5 V + 40 mV/A, and A2 the bus voltage, 2.5 V + Vbus/BUS_RATIO. A1 and A3 are not
 // connected and read nan. A2 is near 0 V when the isolated side has no supply,
 // and then reads nan too. So does a current sensor under CURR_MIN_V or over
 // CURR_MAX_V, -52.5 A and 57.5 A. Its range, +-50 A, is 0.5 to 4.5 V, and it
@@ -32,6 +32,11 @@ FLOATUNION_t RX_P4;
 const double COUNT_V = 5.0/1023; //volts per ADC count, at +5V = 5.0 V
 const double CURR_MIN_V = 0.4;
 const double CURR_MAX_V = 4.8;
+
+// Volts of bus per volt at the AMC1311, set by RX1-RX6 and RSNS1 (20.0k):
+// (6 x 100k + 20.0k) / 20.0k = 31.0. A board with 665k in RX1-RX6, as drawn
+// before December 2026, needs 200.5 here.
+const double BUS_RATIO = 31.0;
 
 // Bus e-stop, LOW = stop. No internal pull-up: it would hold an open line at
 // run. The board drives no outputs, so a stop only shows on the status LED.
@@ -100,7 +105,7 @@ void loop() {
   double volts = voltSum*COUNT_V/filterStrength;
   double currVolts = currSum*COUNT_V/filterStrength;
   double amps = currVolts < CURR_MIN_V || currVolts > CURR_MAX_V ? NAN : (currVolts - 2.5)/0.040;
-  double busVolts = volts < 1.25 ? NAN : (volts - 2.5)*200.5;
+  double busVolts = volts < 1.25 ? NAN : (volts - 2.5)*BUS_RATIO;
   noInterrupts();
   CH1 = amps;
   CH2 = NAN;

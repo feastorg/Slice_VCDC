@@ -6,3 +6,18 @@
 	(constraint silk_clearance)
 	(severity ignore)
 	(condition "A.memberOfFootprint('Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Horizontal') && B.Layer == 'Edge.Cuts'"))
+
+# The gaps that isolate the bus and the measured current from the slice's ground, held at what r1 has,
+# so that no later edit makes them smaller. They carry r1's 60 V rating. A higher rating needs 5.3 mm
+# (issue #2): the first two values change then. The pads with no net between the two sides are left out.
+(rule "isolated voltage side to the slice's side"
+	(constraint clearance (min 1.6mm))
+	(condition "(A.NetName == '/Isolated DC Voltage Sensor1/*' || A.NetName == 'Net-(RX*') && B.NetName != '/Isolated DC Voltage Sensor1/*' && B.NetName != 'Net-(RX*' && B.NetName != '/Invasive*' && B.NetName != 'unconnected*' && B.NetName != ''"))
+
+(rule "current path to the slice's side"
+	(constraint clearance (min 2.9mm))
+	(condition "A.NetName == '/Invasive Isolated AC-DC Current Sensor1/IC_CS_Input*' && B.NetName != '/Isolated DC Voltage Sensor1/*' && B.NetName != 'Net-(RX*' && B.NetName != '/Invasive*' && B.NetName != 'unconnected*' && B.NetName != ''"))
+
+(rule "current path to the isolated voltage side"
+	(constraint clearance (min 5.3mm))
+	(condition "A.NetName == '/Invasive Isolated AC-DC Current Sensor1/IC_CS_Input*' && (B.NetName == '/Isolated DC Voltage Sensor1/*' || B.NetName == 'Net-(RX*')"))

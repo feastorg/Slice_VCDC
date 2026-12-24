@@ -1,12 +1,12 @@
 # Expected behaviour of the VCDC front ends, worked by hand from the schematic and the
 # datasheets: AMC1311 SBAS786C, TLV9001 SBOS833R, ACS724 (docs/).
 #
-# Voltage channel. Divider RX1-RX6 (6 x 665k = 3.99 M) over RSNS1 (20.0k):
-#   VIN = Vbus x 20.0k / 4.010 M = Vbus / 200.5   (sheet note, isolated_dc_voltage_sensor)
-# seen from the AMC1311 as 3.99 M || 20.0k = 19.900k.
+# Voltage channel. Divider RX1-RX6 (6 x 100k = 600k) over RSNS1 (20.0k):
+#   VIN = Vbus x 20.0k / 620k = Vbus / 31.0   (sheet note, isolated_dc_voltage_sensor)
+# seen from the AMC1311 as 600k || 20.0k = 19.355k.
 # AMC1311: gain 1 around VCMout = 1.44 V. U5 follows +5V x R8 / (R7 + R8) = 2.5 V = VREF.
 # U6 is a difference amplifier with R4 = R5 = R6 = R9 = 3.3k:
-#   A2 = (VOUTP - VOUTN) + VREF = Vbus / 200.5 + 2.5 V.
+#   A2 = (VOUTP - VOUTN) + VREF = Vbus / 31.0 + 2.5 V.
 #
 # TI's AMC1311 model (sbam385) is the base grade: it carries that grade's typical +0.4 % gain
 # error, and the board has the B grade (0.05 % typ, 0.2 % max). So the limits on what
@@ -45,37 +45,46 @@ pins = ["1", "3", "5", "2", "4"]
 value = "ACS724xLCTR-50AB"
 pins = ["1", "3", "8", "5", "6", "7"]
 
-# ---- Voltage channel, DC: the bus swept past the design's 400 V to the AMC1311's clipping.
+# ---- Voltage channel, DC: the bus swept from r1's 60 V reversed to past the
+# AMC1311's clipping.
 [[case]]
 name = "volt"
-analysis = ".dc Vbus 0 560 5"
+analysis = ".dc Vbus -60 90 1"
 vectors = ["let vdiff = v(outp) - v(outn)"]
 
-# VIN at 0 V: the input bias current into the pin through 19.900k. IIB is 3.5 nA typ at
+# VIN at 0 V: the input bias current into the pin through 19.355k. IIB is 3.5 nA typ at
 # VDD1 = 5 V, but VDD_ISO is 3.31 V here, where Figure 7-10 reads 2.0 nA (+/-0.3 nA off the
-# chart): -39.8 uV, 8 mV of bus. (At the 15 nA max: 0.30 mV, 60 mV of bus.)
+# chart): -38.7 uV, 1.2 mV of bus. (At the 15 nA max: 0.29 mV, 9 mV of bus.)
 [[measure]]
 case = "volt"
 name = "vin_0"
 meas = "find v(vin) at=0"
-expect = -39.8e-6
+expect = -38.7e-6
 rtol = 0.15
 
-# 60 V (r1's rating): 60 / 200.5 = 299.25 mV. rtol: 0.30 mV of bias current / 299.25 mV
+# 60 V (r1's rating): 60 / 31.0 = 1.93548 V. rtol: 0.29 mV of bias current and 0.04 mV
+# of RIN = 1 Gohm / 1.93548 V
 [[measure]]
 case = "volt"
 name = "vin_60"
 meas = "find v(vin) at=60"
-expect = 0.29925
-rtol = 0.001
+expect = 1.93548
+rtol = 0.0002
 
-# 400 V: 1.99501 V; the bias current (0.30 mV max) and RIN = 1 Gohm (0.04 mV)
+# 60 V reversed: -1.93548 V, inside the AMC1311's absolute maximum of GND1 - 6 V. The amplifier is
+# linear only down to -0.1 V, so what it gives there is not specified: a2_rev
+# is printed only. rtol: TI's model loads the divider there, 0.8 %.
 [[measure]]
 case = "volt"
-name = "vin_400"
-meas = "find v(vin) at=400"
-expect = 1.99501
-rtol = 0.0002
+name = "vin_rev"
+meas = "find v(vin) at=-60"
+expect = -1.93548
+rtol = 0.02
+
+[[measure]]
+case = "volt"
+name = "a2_rev"
+meas = "find v(a2) at=-60"
 
 # AMC1311 differential output: = VIN, within 1 % + 9.9 mV
 [[measure]]
@@ -89,15 +98,8 @@ atol = 0.0099
 case = "volt"
 name = "vdiff_60"
 meas = "find vdiff at=60"
-expect = 0.29925
-atol = 0.0129
-
-[[measure]]
-case = "volt"
-name = "vdiff_400"
-meas = "find vdiff at=400"
-expect = 1.99501
-atol = 0.0299
+expect = 1.93548
+atol = 0.0293
 
 # Output common mode: 1.44 V, 1.39 .. 1.49 V (VCMout)
 [[measure]]
@@ -108,7 +110,7 @@ min = 1.39
 max = 1.49
 
 # Clipping: the output stops at 2.49 V differential (VCLIPout, typ only, so 2 %), which the
-# datasheet reaches at 2.516 V in (VClipping), 504 V of bus.
+# datasheet reaches at 2.516 V in (VClipping), 78 V of bus.
 [[measure]]
 case = "volt"
 name = "vdiff_clip"
@@ -119,12 +121,12 @@ rtol = 0.02
 # VREF: 2.5 V, within U5's 1.6 mV
 [[measure]]
 case = "volt"
-name = "vref_400"
-meas = "find v(vref) at=400"
+name = "vref_60"
+meas = "find v(vref) at=60"
 expect = 2.5
 atol = 0.0016
 
-# A2 at 0, 60 and 400 V
+# A2 at 0 and 60 V
 [[measure]]
 case = "volt"
 name = "a2_0"
@@ -136,15 +138,8 @@ atol = 0.0147
 case = "volt"
 name = "a2_60"
 meas = "find v(a2) at=60"
-expect = 2.79925
-atol = 0.0177
-
-[[measure]]
-case = "volt"
-name = "a2_400"
-meas = "find v(a2) at=400"
-expect = 4.49501
-atol = 0.0347
+expect = 4.43548
+atol = 0.0341
 
 # The top of the sweep must stay inside U6's swing, 20 mV from the rail (10 k, max), and
 # the Nano's 5 V: 2.5 + 2.49 = 4.99 V, so U6 may touch its own ceiling here. Printed only.
@@ -156,10 +151,10 @@ meas = "max v(a2)"
 # ---- High side unpowered: the AMC1311's fail-safe output, -2.5 V or lower differential
 # (VFAILSAFE), puts A2 at 2.5 - 2.5 = 0 V: at most U6's 20 mV swing limit plus 4.8 mV of offsets.
 # The sheet says "V_ADC = 0V".
-# Viso falls to 0 at 100 us, with 60 V on the bus.
+# Viso falls to 0 at 100 us, with 10 V on the bus: from 60 V ngspice does not converge on TI's models.
 [[case]]
 name = "failsafe"
-alter = ["alter vbus dc = 60"]
+alter = ["alter vbus dc = 10"]
 analysis = ".tran 1u 600u"
 vectors = ["let vdiff = v(outp) - v(outn)"]
 
@@ -167,8 +162,8 @@ vectors = ["let vdiff = v(outp) - v(outn)"]
 case = "failsafe"
 name = "a2_before"
 meas = "find v(a2) at=90u"
-expect = 2.79925
-atol = 0.0177
+expect = 2.82258
+atol = 0.0179
 
 [[measure]]
 case = "failsafe"
@@ -182,14 +177,14 @@ name = "a2_failsafe"
 meas = "find v(a2) at=590u"
 max = 0.025
 
-# ---- Voltage channel, AC about 200 V.
+# ---- Voltage channel, AC about 30 V.
 [[case]]
 name = "volt_ac"
-alter = ["alter vbus dc = 200"]
+alter = ["alter vbus dc = 30"]
 analysis = ".ac dec 100 10 1meg"
-vectors = ["let nin = abs(v(vin)) * 200.5", "let nout = abs(v(a2)) * 200.5"]
+vectors = ["let nin = abs(v(vin)) * 31.0", "let nout = abs(v(a2)) * 31.0"]
 
-# Divider: 1 / 200.5 at 10 Hz
+# Divider: 1 / 31.0 at 10 Hz
 [[measure]]
 case = "volt_ac"
 name = "vin_gain"
@@ -197,13 +192,13 @@ meas = "find nin at=10"
 expect = 1.0
 rtol = 0.001
 
-# Input pole: C12's 100 pF alone gives 1 / (2 pi x 19.900k x 100p) = 80.0 kHz; the
-# AMC1311's own 7 pF (CIN, typ) is in parallel: 74.7 kHz
+# Input pole: C12's 100 pF alone gives 1 / (2 pi x 19.355k x 100p) = 82.2 kHz; the
+# AMC1311's own 7 pF (CIN, typ) is in parallel: 76.9 kHz
 [[measure]]
 case = "volt_ac"
 name = "vin_f3db"
 meas = "when nin=0.70711 fall=1"
-expect = 74744
+expect = 76850
 rtol = 0.03
 
 # Bus to A2: 1 within the 1 % gain error
