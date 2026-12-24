@@ -88,6 +88,9 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
   hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records. The two front ends are checked in simulation
   (see [Use](#use)).
+- **The board does not fit under the case's lid.** J2, the WAGO 2606-1104, stands
+  24.0 mm above the board (WAGO's 3D model) and the case leaves 21.57 mm. Leave
+  the lid off until a lower terminal replaces it.
 - Known issues:
   [#2](https://github.com/feastorg/Slice_VCDC/issues/2) (r2: 5.3 mm
   isolation for buses above 60 V),
