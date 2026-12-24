@@ -16,10 +16,15 @@ FLOATUNION_t RX_P3;
 FLOATUNION_t RX_P4;
 
 
+// The channels are the Nano's A0 to A3. A0 is the measured current, the ACS724's
+// 2.5 V + 40 mV/A, and A2 the bus voltage, 2.5 V + Vbus/200.5. A1 and A3 are not
+// connected and read nan. A2 is near 0 V when the isolated side has no supply,
+// and then reads nan too.
 #define CURR1 A0
-#define CURR2 A1
-#define CURR3 A2
-#define CURR4 A3
+#define VOLT1 A2
+#define ISO_DIS 6 //the isolated supply's power-disable input: LOW = on
+
+const double COUNT_V = 5.0/1023; //volts per ADC count, at +5V = 5.0 V
 
 double CH1, CH2, CH3, CH4;
 
@@ -35,7 +40,8 @@ byte lineLen = 0;        // stops at sizeof line, which marks a line too long
 bool rxOverrun = false;  // dropping input until the line is idle
 
 void setup() {
-  // put your setup code here, to run once:
+  digitalWrite(ISO_DIS, LOW);
+  pinMode(ISO_DIS, OUTPUT);
   Wire.begin(I2C_ADR);                // join i2c bus with address #8
   //Wire.onReceive(receiveEvent); // register event
   Wire.onRequest(requestEvent); // register event
@@ -57,18 +63,18 @@ void loop() {
   //Add some way to read and save 'Zero' current for each channel?
   
   int filterStrength = 50;
-  //Read in all current values, low-pass 'em
+  //Read both channels, low-pass 'em
+  long currSum = 0, voltSum = 0;
   for(int i=0; i<filterStrength; i++){
-    CH1 += analogRead(CURR1);
-    CH2 += analogRead(CURR2);
-    CH3 += analogRead(CURR3);
-    CH4 += analogRead(CURR4);
+    currSum += analogRead(CURR1);
+    voltSum += analogRead(VOLT1);
   }
 
-  CH1 = ((CH1/filterStrength)*0.0244379275)-12.4;
-  CH2 = ((CH2/filterStrength)*0.0244379275)-12.4;
-  CH3 = ((CH3/filterStrength)*0.0244379275)-12.4;
-  CH4 = ((CH4/filterStrength)*0.0244379275)-12.4;
+  double volts = voltSum*COUNT_V/filterStrength;
+  CH1 = (currSum*COUNT_V/filterStrength - 2.5)/0.040;
+  CH2 = NAN;
+  CH3 = volts < 1.25 ? NAN : (volts - 2.5)*200.5;
+  CH4 = NAN;
 
   //Print em
   Serial.print(CH1); 

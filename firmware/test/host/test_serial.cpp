@@ -1,4 +1,5 @@
-// The channel enables on serial: what is refused, and a full receive buffer.
+// The readings, and the channel enables on serial: what is refused, and a full
+// receive buffer.
 #include <Arduino.h>
 #include "check.h"
 
@@ -28,9 +29,39 @@ static std::string send(const std::string &s)
 static bool printed(const char *s) { return Serial.out.find(s) != std::string::npos; }
 static bool enables(int a, int b, int c, int d) { return CH1_T == a && CH2_T == b && CH3_T == c && CH4_T == d; }
 
+static float channel(int i)
+{
+    float f;
+    memcpy(&f, Wire.hostRead().data() + 4 * i, 4);
+    return f;
+}
+
 int main()
 {
+    hostLevel[6] = HIGH;
     setup();
+    CHECK(hostMode[6] == OUTPUT && hostLevel[6] == LOW); // the isolated supply is on
+
+    // 2.5 V is 0 A and 0 V; 40 mV/A and 200.5 V of bus per volt.
+    hostAnalog[A0] = 594; // 2.903 V
+    hostAnalog[A2] = 573; // 2.801 V
+    hostAnalog[A1] = hostAnalog[A3] = 777;
+    for (int i = 0; i < 3; i++) // the same on each pass
+    {
+        run(1);
+        CHECK(fabs(channel(0) - 10.08) < 0.01);
+        CHECK(fabs(channel(2) - 60.27) < 0.01);
+        CHECK(isnan(channel(1)) && isnan(channel(3)));
+    }
+    Serial.out.clear();
+    run(1);
+    CHECK(Serial.out == "10.08, nan, 60.27, nan\r\n");
+    hostAnalog[A0] = 430; // 2.102 V
+    hostAnalog[A2] = 3;   // no isolated supply
+    run(1);
+    CHECK(fabs(channel(0) + 9.96) < 0.01);
+    CHECK(isnan(channel(2)));
+
     run(2);
     CHECK(enables(1, 1, 1, 1) && Wire.hostRead().size() == 16);
     CHECK(send("1,0,0,1\r").substr(0, 36) == "Got it!\r\nGot it!\r\nGot it!\r\nGot it!\r\n");
