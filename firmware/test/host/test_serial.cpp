@@ -79,6 +79,11 @@ int main()
     CHECK(disables == 1);
     CHECK(enabledAt >= 1000 && hostWdtOn && hostWdtTimeout == WDTO_1S && hostWdtResets == 0);
 
+    // Before the first reading an I2C read gives nan, not 0 A and 0 V.
+    CHECK(Wire.hostRead().size() == 16);
+    for (int i = 0; i < 4; i++)
+        CHECK(isnan(channel(i)));
+
     // A stop held at power-up shows, a release takes 25 ms, one LOW sample is a
     // stop, and readings go on.
     CHECK(hostMode[2] == INPUT);
@@ -119,15 +124,18 @@ int main()
     CHECK(fabs(channel(0) + 9.96) < 0.01);
     CHECK(isnan(channel(2)));
 
-    // The current sensor's range ends at 0.5 V, -50 A. Under 0.4 V it has no
-    // supply, or its output is shorted to GND.
+    // The current sensor's range is 0.5 to 4.5 V, +-50 A. Under 0.4 V and over
+    // 4.8 V it is dead, shorted or far out of range.
     hostAnalog[A0] = 102;
     run(1);
     CHECK(fabs(channel(0) + 50.04) < 0.01);
     hostAnalog[A0] = 82; // 0.401 V
     run(1);
     CHECK(fabs(channel(0) + 52.48) < 0.01);
-    for (int raw : {81, 0})
+    hostAnalog[A0] = 982; // 4.800 V
+    run(1);
+    CHECK(fabs(channel(0) - 57.49) < 0.01);
+    for (int raw : {81, 0, 983, 1023})
     {
         hostAnalog[A0] = raw;
         Serial.out.clear();

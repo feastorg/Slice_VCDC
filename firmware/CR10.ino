@@ -21,14 +21,17 @@ FLOATUNION_t RX_P4;
 // The channels are the Nano's A0 to A3. A0 is the measured current, the ACS724's
 // 2.5 V + 40 mV/A, and A2 the bus voltage, 2.5 V + Vbus/200.5. A1 and A3 are not
 // connected and read nan. A2 is near 0 V when the isolated side has no supply,
-// and then reads nan too. So does a current sensor under CURR_MIN_V, which is
-// -52.5 A, past the end of its +-50 A range (0.5 V).
+// and then reads nan too. So does a current sensor under CURR_MIN_V or over
+// CURR_MAX_V, -52.5 A and 57.5 A. Its range, +-50 A, is 0.5 to 4.5 V, and it
+// saturates at about 0.3 V and 4.7 V (VOL and VOH), so it is dead or shorted, or
+// the current is far out of range.
 #define CURR1 A0
 #define VOLT1 A2
 #define ISO_DIS 6 //the isolated supply's power-disable input: LOW = on
 
 const double COUNT_V = 5.0/1023; //volts per ADC count, at +5V = 5.0 V
 const double CURR_MIN_V = 0.4;
+const double CURR_MAX_V = 4.8;
 
 // Bus e-stop, LOW = stop. No internal pull-up: it would hold an open line at
 // run. The board drives no outputs, so a stop only shows on the status LED.
@@ -38,7 +41,9 @@ bsc::StatusLed statusLed; // D1 on D5
 // requestEvent() reads the values and the enables in the I2C interrupt, so they
 // are written with interrupts off, all four together: else a reply could carry
 // half of a number, or halves of two readings.
-double CH1, CH2, CH3, CH4;
+// They read nan until the first reading, as an I2C read can come during the
+// boot second.
+double CH1 = NAN, CH2 = NAN, CH3 = NAN, CH4 = NAN;
 
 //Default all channels enabled
 int CH1_T = 1;
@@ -94,7 +99,7 @@ void loop() {
 
   double volts = voltSum*COUNT_V/filterStrength;
   double currVolts = currSum*COUNT_V/filterStrength;
-  double amps = currVolts < CURR_MIN_V ? NAN : (currVolts - 2.5)/0.040;
+  double amps = currVolts < CURR_MIN_V || currVolts > CURR_MAX_V ? NAN : (currVolts - 2.5)/0.040;
   double busVolts = volts < 1.25 ? NAN : (volts - 2.5)*200.5;
   noInterrupts();
   CH1 = amps;

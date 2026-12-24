@@ -80,7 +80,7 @@ Its four channels are the Nano's A0 to A3, for example `-1.27, nan, 48.10, nan`:
 
 | Channel | Reads |
 | --- | --- |
-| 1 | the measured current in A, from A0, or `nan` when the sensor gives under 0.4 V |
+| 1 | the measured current in A, from A0, or `nan` when the sensor gives under 0.4 V or over 4.8 V |
 | 2, 4 | `nan`: A1 and A3 are not connected |
 | 3 | the bus voltage in V, from A2, or `nan` when the isolated side has no supply |
 
@@ -94,9 +94,17 @@ reply before the next line: when the 63-byte receive buffer has been full, the s
 prints `ERR: OVERRUN, input dropped` and takes nothing until the line has been idle
 for 100 ms.
 
-A working sensor gives 0.5 V at −50 A, the end of its range, so under 0.4 V it has
-lost its supply or its output is shorted to GND. An output that is broken off
-floats, and can read as any current.
+All four read `nan` for the first second after a start, until the first reading.
+
+**`nan` on channel 1 can mean a dead sensor or a large overcurrent.** The sensor's
+range, ±50 A, is 0.5 to 4.5 V. Under 0.4 V it has lost its supply or its output is
+shorted to GND, or more than about 52 A flows in reverse: a healthy ACS724 stops at
+about 0.3 V. Over 4.8 V its output is shorted to +5V, or the forward current is far
+out of range: the sensor stops at about 4.7 V, which reads as 55 A. An output that
+is broken off floats, and can read as any current.
+
+The default I2C address, 18, is also Slice_THRM_31855's. If both share a Loaf,
+change `I2C_ADR` in one of the two sketches and build it again.
 
 E-stop: the sketch reads D2 on every loop pass, with no internal pull-up. The board
 drives no outputs, so a stop only shows: the status LED is red while D2 is LOW, and
@@ -117,6 +125,10 @@ What the Nano reads, at +5V = 5.0 V:
   no supply.
 - **A0 = 2.5 V + 40 mV/A:** 2.1 to 2.9 V over ±10 A (r1's limit), 0.5 to
   4.5 V over the sensor's ±50 A. Its bandwidth is about 58 kHz.
+
+The bus voltage scale follows the Nano's 5 V, which is the ADC's reference: at 4.6 V,
+for example on USB power, a bus reads about 9 % high. The current mostly does not
+follow it, because the sensor's own output scales with the same 5 V.
 
 These are nominal figures from the SPICE check in `hardware/sim/`
 (`expect.toml`). Run `python3 hardware/sim/check.py` from the repo root,
