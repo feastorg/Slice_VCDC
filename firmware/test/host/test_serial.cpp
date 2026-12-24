@@ -104,24 +104,32 @@ int main()
 
     CHECK(hostMode[6] == OUTPUT && hostLevel[6] == LOW); // the isolated supply is on
 
-    // 2.5 V is 0 A and 0 V; 40 mV/A and 200.5 V of bus per volt.
+    // 2.5 V is 0 A and 0 V; 40 mV/A and 31.0 V of bus per volt.
     hostAnalog[A0] = 594; // 2.903 V
-    hostAnalog[A2] = 573; // 2.801 V
+    hostAnalog[A2] = 908; // 4.438 V
     hostAnalog[A1] = hostAnalog[A3] = 777;
     for (int i = 0; i < 3; i++) // the same on each pass
     {
         run(1);
         CHECK(fabs(channel(0) - 10.08) < 0.01);
-        CHECK(fabs(channel(2) - 60.27) < 0.01);
+        CHECK(fabs(channel(2) - 60.08) < 0.01);
         CHECK(isnan(channel(1)) && isnan(channel(3)));
     }
     Serial.out.clear();
     run(1);
-    CHECK(Serial.out == "10.08, nan, 60.27, nan\r\n");
+    CHECK(Serial.out == "10.08, nan, 60.08, nan\r\n");
     hostAnalog[A0] = 430; // 2.102 V
     hostAnalog[A2] = 3;   // no isolated supply
     run(1);
     CHECK(fabs(channel(0) + 9.96) < 0.01);
+    CHECK(isnan(channel(2)));
+
+    // A reversed bus reads negative while A2 is over 1.25 V, and nan under it.
+    hostAnalog[A2] = 313; // 1.530 V
+    run(1);
+    CHECK(fabs(channel(2) + 30.08) < 0.01);
+    hostAnalog[A2] = 115; // 0.562 V, 60 V reversed if the AMC1311 followed it
+    run(1);
     CHECK(isnan(channel(2)));
 
     // The current sensor's range is 0.5 to 4.5 V, +-50 A. Under 0.4 V and over

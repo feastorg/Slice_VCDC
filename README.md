@@ -25,14 +25,37 @@ J2's pin names are on the top silkscreen beside the terminal, one per pole.
 The isolated side (GNDISO) is tied to DC_BUS− through NT2 and floats at the
 bus voltage.
 
+**Fuse it outside the board:** 10 A or less in the measured current path, and a
+small fuse in the DC_BUS+ lead, at the bus. The board has none.
+
+**0 V on the voltage channel does not prove that the bus is dead.** A broken wire,
+a blown fuse or an open divider reads 0 V too. Check with a meter.
+
+**Mind the polarity of the bus.** Reversed, nothing is damaged: at 60 V the
+AMC1311's input sees -1.94 V, and it takes -6 V. But the amplifier works only down
+to -0.1 V, about 3 V of reversed bus, so channel 3 then shows a wrong negative
+voltage, or `nan`.
+
 ### Ratings
 
-**r1: buses up to 60 V DC only.** The isolated side floats at the bus
-voltage. Above 60 V, every primary-side item (GND, +5V, the Nano, I2C) needs
-5.3 mm creepage and clearance to the isolated side, the ADuM5010's rating
-(datasheet Table 10). r1 does not have it: the ACS724 current sensor is
-rated for 4.2 mm creepage, and its primary-side parts (R1, C5, C6, C7) sit
-1.639 mm from the isolated side's C11. The fix for higher buses is tracked in
+**r1: 60 V DC at most, on both the bus and the current path**, to the slice's
+ground and to each other.
+
+**Use it only on a bus fed by an isolated extra-low-voltage supply.** Never on a
+bus made from rectified mains, or a drive tied to mains, even if it reads under
+60 V.
+
+**The isolation breaks ground loops and carries common-mode steps. It is not
+protection against electric shock.** The parts are rated for more than the board:
+
+| Between | Smallest gap on the board | The part's own rating |
+| --- | --- | --- |
+| voltage side and the slice's ground side | 1.64 mm (C13 to R1); 2.21 mm between layers | ADuM5010: 5.3 mm, basic, 300 V rms. AMC1311B: 8.5 mm, reinforced |
+| current path and the slice's ground side | 2.94 mm (at U2) | ACS724: 4.2 mm, basic, 420 V DC |
+| current path and DC_BUS− | 5.62 mm on one layer; 2.44 mm sideways between layers, through the board | |
+
+`hardware/BREAD_Slice.kicad_dru` holds these gaps in the design rule check. The fix
+for higher buses is tracked in
 [#2](https://github.com/feastorg/Slice_VCDC/issues/2).
 
 **r1: current sensor up to 10 A continuous.** Order it in 2 oz
@@ -49,7 +72,7 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 | D3 | INT | bus pin 7 |
 | D4 | SYNC | bus pin 8 |
 | D5 | LED | WS2812B-4020 status LED (D1) |
-| D6 | ISO_DIS | ADuM5010 PDIS (U4.8), the isolated supply's power-disable input |
+| D6 | ISO_DIS | ADuM5010 PDIS (U4.8), the isolated supply's power-disable input. R12 (10k) pulls it LOW = on |
 | A0 | CURR1 | current channel (ACS724 output) |
 | A2 | VOLT1 | voltage channel (AMC1311 through the TLV9001) |
 | A4 | I2C_DAT | bus pin 4 |
@@ -59,6 +82,8 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / Current &
   Voltage Reader / SLC_VCDC / G3 r1 12-2026".
+- Hand parts: A1 (Arduino A000005), D1, J1 (Sullins PPTC101LGBN-RC), J2 (WAGO
+  2606-1104/010-000) and U2 (ACS724LLCTR-50AB-T, on the back).
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records. The two front ends are checked in simulation
@@ -71,6 +96,12 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 
 ## Use
 
+**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
+Nano's +5V. From there current runs back through the buck (L1, then U1's
+internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
+the Loaf shares that bus, so one laptop port may try to power them all. Power
+the Loaf first, or take the Slice out.
+
 Firmware: `firmware/CR10.ino`, an I2C peripheral at address 18 that also prints
 its readings on serial, 115200 baud. Build it with `pio run` in `firmware/`;
 `make -C test/host` there runs its host tests, after `pio pkg install`. It has not
@@ -82,9 +113,11 @@ Its four channels are the Nano's A0 to A3, for example `-1.27, nan, 48.10, nan`:
 | --- | --- |
 | 1 | the measured current in A, from A0, or `nan` when the sensor gives under 0.4 V or over 4.8 V |
 | 2, 4 | `nan`: A1 and A3 are not connected |
-| 3 | the bus voltage in V, from A2, or `nan` when the isolated side has no supply |
+| 3 | the bus voltage in V, from A2, or `nan` when the isolated side has no supply or the bus is reversed by more than about 39 V |
 
-The sketch holds D6 LOW, which turns the isolated supply on. Versions from before
+The sketch holds D6 LOW, which turns the isolated supply on. `BUS_RATIO` in the
+sketch must match the divider: 31.0 for RX1-RX6 of 100k, as here, or 200.5 for a
+board with 665k. Versions from before
 this read A2 as a current, left D6 floating, and gave the current about 5 times too
 low.
 
@@ -119,10 +152,9 @@ source and have not tested it.
 
 What the Nano reads, at +5V = 5.0 V:
 
-- **A2 = 2.5 V + bus voltage / 200.5:** 2.50 V at 0 V, 2.80 V at 60 V (r1's
-  limit) and 4.50 V at 400 V, the design's full scale. One count of the
-  10-bit ADC is about 1 V of bus. A2 near 0 V means the isolated side has
-  no supply.
+- **A2 = 2.5 V + bus voltage / 31.0:** 2.50 V at 0 V and 4.44 V at 60 V, r1's
+  limit. It clips at about 78 V. One count of the 10-bit ADC is 0.15 V of bus.
+  A2 near 0 V means the isolated side has no supply.
 - **A0 = 2.5 V + 40 mV/A:** 2.1 to 2.9 V over ±10 A (r1's limit), 0.5 to
   4.5 V over the sensor's ±50 A. Its bandwidth is about 58 kHz.
 
@@ -130,7 +162,18 @@ The bus voltage scale follows the Nano's 5 V, which is the ADC's reference: at 4
 for example on USB power, a bus reads about 9 % high. The current mostly does not
 follow it, because the sensor's own output scales with the same 5 V.
 
-These are nominal figures from the SPICE check in `hardware/sim/`
-(`expect.toml`). Run `python3 hardware/sim/check.py` from the repo root,
+### Accuracy
+
+Worst cases from the datasheets, not measured:
+
+- **Bus voltage:** within about 2.7 V at 60 V and 0.7 V near 0 V, before any
+  calibration. The 1 % divider resistors make 1.2 V of it, and the 1 % of the
+  Nano's 5 V 0.6 V. Correct it against a meter for better.
+- **Current:** the ACS724's offset is up to 0.25 A at 25 °C and above, and 0.75 A
+  below. Its sensitivity is within 1.5 % at 25 °C and above and 5.5 % below, plus
+  up to 3 % over its life. One ADC count is 0.12 A.
+
+The figures under "What the Nano reads" are nominal, from the SPICE check in
+`hardware/sim/` (`expect.toml`). Run `python3 hardware/sim/check.py` from the repo root,
 with `kicad-cli` and `ngspice` on PATH and TI's AMC1311 and TLV9002 models
 fetched as the script's header describes.

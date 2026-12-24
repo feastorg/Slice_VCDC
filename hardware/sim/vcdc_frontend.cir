@@ -16,12 +16,12 @@ Vnt2 gndiso busm DC 0
 Vfloat gndiso 0 DC 0
 
 * Divider and input filter
-RX1 x1 busp 665k
-RX2 x2 x1 665k
-RX3 x3 x2 665k
-RX4 x4 x3 665k
-RX5 x5 x4 665k
-RX6 vin x5 665k
+RX1 x1 busp 100k
+RX2 x2 x1 100k
+RX3 x3 x2 100k
+RX4 x4 x3 100k
+RX5 x5 x4 100k
+RX6 vin x5 100k
 RSNS1 busm vin 20.0k
 C12 gndiso vin 100p
 
