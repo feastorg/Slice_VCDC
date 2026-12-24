@@ -51,7 +51,7 @@ protection against electric shock.** The parts are rated for more than the board
 | Between | Smallest gap on the board | The part's own rating |
 | --- | --- | --- |
 | voltage side and the slice's ground side | 1.64 mm (C13 to R1); 2.21 mm between layers | ADuM5010: 5.3 mm, basic, 300 V rms. AMC1311B: 8.5 mm, reinforced |
-| current path and the slice's ground side | 2.94 mm (at U2) | ACS724: 4.2 mm, basic, 420 V DC |
+| current path and the slice's ground side | 2.94 mm (at U2); 2.82 mm between layers | ACS724: 4.2 mm, basic, 420 V DC |
 | current path and DC_BUS− | 5.62 mm on one layer; 2.44 mm sideways between layers, through the board | |
 
 `hardware/BREAD_Slice.kicad_dru` holds these gaps in the design rule check. The fix
