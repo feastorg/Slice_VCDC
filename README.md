@@ -68,7 +68,7 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | ESTOP | E-stop input, LOW = stop; bus pin 6 through R10 (1k), R11 (100k) to GND on the Nano side |
+| D2 | ESTOP_D2 | E-stop input, LOW = stop; bus pin 6 through R10 (1k), with R11 (100k) to GND, the buffer U7 and R15 (1k) |
 | D3 | INT | bus pin 7 |
 | D4 | SYNC | bus pin 8 |
 | D5 | LED | WS2812B-4020 status LED (D1) |
@@ -142,8 +142,8 @@ answer together, and the controller reads a mix of the two that can look like a
 number. Set `I2C_ADR` at the top of `firmware/CR10.ino` to 17, which no other Slice uses
 today, build it again, and tell the controller.
 
-**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
-Slice that drives it high keeps every Slice running. Do not run example sketches that use
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U7 keeps such a sketch from
+holding the other Slices at run, but this Slice would no longer see a stop. Do not run example sketches that use
 pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
 ([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
