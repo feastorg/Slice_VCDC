@@ -41,6 +41,21 @@ static bool led(int r, int g)
     return bsc_host_led_frame[0] == g && bsc_host_led_frame[1] == r && bsc_host_led_frame[2] == 0;
 }
 
+// An I2C read at any moment gives the last frame that was written with
+// interrupts off, so one never sees half of an update.
+static std::string published;
+static int irqs, torn, updates;
+static void onIrq()
+{
+    irqs++;
+    torn += Wire.hostRead() != published;
+}
+static void onInterrupts()
+{
+    updates += Wire.hostRead() != published;
+    published = Wire.hostRead();
+}
+
 static int disables;
 static unsigned long enabledAt;
 static void onDisable()
@@ -164,5 +179,24 @@ int main()
     CHECK(enables(0, 1, 1, 0));
     send("1,1,0,1");
     CHECK(enables(1, 1, 0, 1));
+
+    // The values and the enables change only with interrupts off, and in one step.
+    send("1,0,1,0");
+    published = Wire.hostRead();
+    hostOnIrq = onIrq;
+    hostOnInterrupts = onInterrupts;
+    for (int i = 0; i < 6; i++)
+    {
+        hostAnalog[A0] = 500 + 20 * i;
+        hostAnalog[A2] = 600 - 20 * i;
+        updates = 0;
+        run(1);
+        CHECK(updates == 1); // both values
+        updates = 0;
+        hostAnalog[A2] += 7;
+        send(i % 2 ? "1,0,1,0" : "0,0,1,1");
+        CHECK(updates == 2); // the enables, then the values
+    }
+    CHECK(irqs > 1000 && torn == 0);
     return checkReport("test_serial");
 }

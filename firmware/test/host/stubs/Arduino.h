@@ -36,8 +36,14 @@ inline unsigned long millis() { const unsigned long t = hostMs; hostMs += hostMs
 inline unsigned long micros() { static unsigned long t; return t += 100; }
 inline void delay(unsigned long ms) { hostMs += ms; }
 inline void delayMicroseconds(unsigned) {}
-inline void noInterrupts() {}
-inline void interrupts() {}
+// Whether an interrupt may run, and a test's stand-in for one: it is called
+// before each noInterrupts(), and wherever else the sketch calls the core.
+inline bool hostIrqOn = true;
+inline void (*hostOnIrq)() = nullptr;
+inline void hostIrq() { if (hostIrqOn && hostOnIrq) hostOnIrq(); }
+inline void noInterrupts() { hostIrq(); hostIrqOn = false; }
+inline void (*hostOnInterrupts)() = nullptr; // just before they come back on
+inline void interrupts() { if (hostOnInterrupts) hostOnInterrupts(); hostIrqOn = true; }
 inline void pinMode(uint8_t pin, uint8_t mode) { hostMode[pin] = mode; }
 inline int digitalRead(uint8_t pin) { return hostLevel[pin]; }
 inline void digitalWrite(uint8_t pin, uint8_t v) { hostLevel[pin] = v; }
@@ -46,6 +52,7 @@ inline void analogWrite(uint8_t pin, int v) { hostPwm[pin] = v; }
 inline void attachInterrupt(uint8_t, void (*isr)(), int) { hostIsr = isr; }
 inline int analogRead(uint8_t pin)
 {
+    hostIrq();
     if (hostOnAnalogRead)
         hostOnAnalogRead(pin);
     return hostAnalog[pin];
@@ -118,7 +125,7 @@ public:
     std::string in, out;
     int room = SERIAL_TX_BUFFER_SIZE - 1;
     using Print::write;
-    size_t write(uint8_t c) override { out += (char)c; return 1; }
+    size_t write(uint8_t c) override { hostIrq(); out += (char)c; return 1; }
     void begin(unsigned long) {}
     int available() { return (int)in.size(); }
     int availableForWrite() { return room; }

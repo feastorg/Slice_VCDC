@@ -35,6 +35,9 @@ const double CURR_MIN_V = 0.4;
 bsc::EStop estop(2, bsc::EStop::NoPullUp);
 bsc::StatusLed statusLed; // D1 on D5
 
+// requestEvent() reads the values and the enables in the I2C interrupt, so they
+// are written with interrupts off, all four together: else a reply could carry
+// half of a number, or halves of two readings.
 double CH1, CH2, CH3, CH4;
 
 //Default all channels enabled
@@ -91,10 +94,14 @@ void loop() {
 
   double volts = voltSum*COUNT_V/filterStrength;
   double currVolts = currSum*COUNT_V/filterStrength;
-  CH1 = currVolts < CURR_MIN_V ? NAN : (currVolts - 2.5)/0.040;
+  double amps = currVolts < CURR_MIN_V ? NAN : (currVolts - 2.5)/0.040;
+  double busVolts = volts < 1.25 ? NAN : (volts - 2.5)*200.5;
+  noInterrupts();
+  CH1 = amps;
   CH2 = NAN;
-  CH3 = volts < 1.25 ? NAN : (volts - 2.5)*200.5;
+  CH3 = busVolts;
   CH4 = NAN;
+  interrupts();
 
   //Print em
   Serial.print(CH1); 
@@ -259,13 +266,14 @@ bool handleLine() {
     return false;
   }
 
+  noInterrupts();
   CH1_T = v[0];
-  Serial.println("Got it!");
   CH2_T = v[1];
-  Serial.println("Got it!");
   CH3_T = v[2];
-  Serial.println("Got it!");
   CH4_T = v[3];
-  Serial.println("Got it!");
+  interrupts();
+  for (byte i = 0; i < 4; i++) {
+    Serial.println("Got it!");
+  }
   return true;
 }
