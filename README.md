@@ -74,7 +74,13 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 Firmware: `firmware/CR10.ino`, an I2C peripheral at address 18 that reads
 A0-A3 as four current channels and prints them over serial. This board has
 one current channel on A0 and the voltage channel on A2, so the sketch does
-not match it yet, and it does not read the e-stop. Firmware for this board
+not match it yet, and it does not read the e-stop. Build it with `pio run` in
+`firmware/`; `make -C test/host` there runs its host tests, after
+`pio pkg install`. A serial line such as `1,1,0,1` picks the channels an I2C read
+returns; anything else answers `ERR`. Wait for the reply before the next line: when
+the 63-byte receive buffer has been full, the sketch prints
+`ERR: OVERRUN, input dropped` and takes nothing until the line has been idle for
+100 ms. Firmware for this board
 must read the e-stop (D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
 requires of a G3 board.

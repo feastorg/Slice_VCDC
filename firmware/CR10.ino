@@ -1,5 +1,6 @@
 #include <Wire.h>
 #include <SPI.h>
+#include <bsc_parse.h>
 
 #define I2C_ADR 18 //Set this however you want
 
@@ -28,16 +29,16 @@ int CH2_T = 1;
 int CH3_T = 1;
 int CH4_T = 1;
 
-String inputString = "";         // a String to hold incoming data
-boolean stringComplete = false;  // whether the string is complete
+const unsigned long RX_IDLE_MS = 100;
+char line[32];           // the serial line in hand
+byte lineLen = 0;        // stops at sizeof line, which marks a line too long
+bool rxOverrun = false;  // dropping input until the line is idle
 
 void setup() {
   // put your setup code here, to run once:
   Wire.begin(I2C_ADR);                // join i2c bus with address #8
   //Wire.onReceive(receiveEvent); // register event
   Wire.onRequest(requestEvent); // register event
-
-  inputString.reserve(50);
 
   Serial.begin(115200);
 
@@ -47,6 +48,11 @@ void setup() {
 }
 
 void loop() {
+
+  pollOverrun();
+  if (!rxOverrun) {
+    pollSerial();
+  }
 
   //Add some way to read and save 'Zero' current for each channel?
   
@@ -84,12 +90,6 @@ void loop() {
 
 
 
-  if (stringComplete) {
-    // clear the string:
-    inputString = "";
-    stringComplete = false;
-  }
-
   //delay(1000);
 }
 
@@ -115,7 +115,6 @@ void receiveEvent(int howMany) {
     }
     ByteCount++;
   }
-  stringComplete = true;
   CH1_T = RX_P1.number;
   CH2_T = RX_P2.number;
   CH3_T = RX_P3.number;
@@ -162,27 +161,85 @@ void requestEvent() {
 }
 
 
-// This needs to be changed to I2C stuff?
-void serialEvent() {
+// A full receive buffer may have lost bytes, and what is left can join up into
+// a line that was never sent. So nothing from before the line has been idle for
+// RX_IDLE_MS is used, and the channel enables stay as they are: the sketch
+// drives no outputs. The core gives no sign of a loss, but the buffer stays
+// full until it is read, so this runs every pass.
+void pollOverrun() {
+  static unsigned long lastRx = 0;
+  if (!rxOverrun) {
+    if (Serial.available() < SERIAL_RX_BUFFER_SIZE - 1) {
+      return;
+    }
+    rxOverrun = true;
+    lineLen = 0;
+    Serial.println(F("ERR: OVERRUN, input dropped"));
+    lastRx = millis();
+  }
   while (Serial.available()) {
-    // get the new byte:
-    char inChar = (char)Serial.read();
-    // add it to the inputString:
-    inputString += inChar;
-    // if the incoming character is a newline, set a flag so the main loop can
-    // do something about it:
-    if (inChar == '\n') {
-      stringComplete = true;
+    Serial.read();
+    lastRx = millis();
+  }
+  if (millis() - lastRx >= RX_IDLE_MS) {
+    rxOverrun = false;
+  }
+}
 
-      CH1_T = inputString.substring(0).toInt();
-      Serial.println("Got it!");
-      CH2_T = inputString.substring(2).toInt();
-      Serial.println("Got it!");
-      CH3_T = inputString.substring(4).toInt();
-      Serial.println("Got it!");
-      CH4_T = inputString.substring(6).toInt();
-      Serial.println("Got it!");
-      
+// At most one line per loop pass.
+void pollSerial() {
+  while (Serial.available()) {
+    char inChar = (char)Serial.read();
+    if (inChar == '\r') {
+      continue;
+    }
+    if (inChar != '\n') {
+      if (lineLen < sizeof line) {
+        line[lineLen++] = inChar;
+      }
+      continue;
+    }
+    bool fits = lineLen < sizeof line;
+    if (fits) {
+      line[lineLen] = '\0';
+    }
+    lineLen = 0;
+    if (!fits || !handleLine()) {
+      Serial.println(F("ERR: want 1,1,0,1"));
+    }
+    return;
+  }
+}
+
+// "1,1,0,1": 0 disables a channel in I2C reads and another number enables it.
+// Anything but four whole numbers is refused and changes nothing.
+bool handleLine() {
+  long v[4];
+  char *rest = line;
+  for (byte i = 0; i < 4; i++) {
+    if (!rest) {
+      return false;
+    }
+    char *field = rest;
+    rest = strchr(field, ',');
+    if (rest) {
+      *rest++ = '\0';
+    }
+    if (!bsc::parseLong(field, -32768, 32767, &v[i])) {
+      return false;
     }
   }
+  if (rest) {
+    return false;
+  }
+
+  CH1_T = v[0];
+  Serial.println("Got it!");
+  CH2_T = v[1];
+  Serial.println("Got it!");
+  CH3_T = v[2];
+  Serial.println("Got it!");
+  CH4_T = v[3];
+  Serial.println("Got it!");
+  return true;
 }
