@@ -144,7 +144,12 @@ answer together, and the controller reads a mix of the two that can look like a
 number. Set `I2C_ADR` at the top of `firmware/CR10.ino` to 17, which no other Slice uses
 today, build it again, and tell the controller.
 
-E-stop: the sketch reads D2 on every loop pass, with no internal pull-up. The board
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
+The sketch reads D2 on every loop pass. The board
 drives no outputs, so a stop only shows: the status LED is red while D2 is LOW, and
 green otherwise, after 25 ms HIGH. Readings go on. The state is not on serial or I2C.
 
