@@ -68,7 +68,7 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | ESTOP | E-stop input, LOW = stop; bus pin 6 through R10 (1k), R11 (100k) to GND on the Nano side |
+| D2 | ESTOP_D2 | E-stop input, LOW = stop, through the buffer U7 |
 | D3 | INT | bus pin 7 |
 | D4 | SYNC | bus pin 8 |
 | D5 | LED | WS2812B-4020 status LED (D1) |
@@ -99,11 +99,9 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 
 ## Use
 
-**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
-Nano's +5V. From there current runs back through the buck (L1, then U1's
-internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
-the Loaf shares that bus, so one laptop port may try to power them all. Power
-the Loaf first, or take the Slice out.
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at most), so it
+stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an unpowered Loaf: do not plug
+USB into a Slice there. Unplug it before you switch the Loaf off: other Slices may lack this protection.
 
 Firmware: `firmware/CR10.ino`, an I2C peripheral at address 18 that also prints
 its readings on serial, 115200 baud. Build it with `pio run` in `firmware/`;
@@ -144,7 +142,12 @@ answer together, and the controller reads a mix of the two that can look like a
 number. Set `I2C_ADR` at the top of `firmware/CR10.ino` to 17, which no other Slice uses
 today, build it again, and tell the controller.
 
-E-stop: the sketch reads D2 on every loop pass, with no internal pull-up. The board
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U7 keeps such a sketch from
+holding the other Slices at run, but this Slice would no longer see a stop. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
+The sketch reads D2 on every loop pass. The board
 drives no outputs, so a stop only shows: the status LED is red while D2 is LOW, and
 green otherwise, after 25 ms HIGH. Readings go on. The state is not on serial or I2C.
 
