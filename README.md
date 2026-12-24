@@ -139,8 +139,10 @@ about 0.3 V. Over 4.8 V its output is shorted to +5V, or the forward current is 
 out of range: the sensor stops at about 4.7 V, which reads as 55 A. An output that
 is broken off floats, and can read as any current.
 
-The default I2C address, 18, is also Slice_THRM_31855's. If both share a Loaf,
-change `I2C_ADR` in one of the two sketches and build it again.
+**Do not run it beside an unchanged Slice_THRM_31855.** Both default to I2C address 18. They
+answer together, and the controller reads a mix of the two that can look like a
+number. Set `I2C_ADR` at the top of `firmware/CR10.ino` to 17, which no other Slice uses
+today, build it again, and tell the controller.
 
 E-stop: the sketch reads D2 on every loop pass, with no internal pull-up. The board
 drives no outputs, so a stop only shows: the status LED is red while D2 is LOW, and
