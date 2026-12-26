@@ -23,8 +23,12 @@ J1 is the bus socket.
 
 J2's pin names are on the top silkscreen beside the terminal, one per pole. Its
 wire entries and release slots face the front edge. The entries are 6.9 mm above
-the board at their centre, and the panel's wire slot ends at 7.3 mm: the panel
-needs a notch over J2, or leave it off.
+the board at their centre and take a wire up to 6.9 mm over its insulation. The
+panel's wire slot ends at 7.3 mm, so the case has a notch over it for these
+wires, 30.5 mm wide and up to 11.0 mm above the board. CE1 to CE4
+(`KMLib_Mechanical:Cable_Exit_W7.0mm`, no pads, not in the BOM or the position
+files) mark where the wires of pins 4 to 1 cross the panel.
+
 The isolated side (GNDISO) is tied to DC_BUS− through NT2 and floats at the
 bus voltage.
 

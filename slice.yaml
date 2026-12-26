@@ -22,11 +22,27 @@ hardware:
     reason: J2, the Phoenix SPT 5 bus and current terminal, has its wire entries and release slots 0.9 mm inside the front edge, but its body is 24.15 mm deep and starts 14.0 mm behind the front opening
     retire_by: the isolation rework (#2) picks a terminal whose body stays inside the front opening
     issue: 13
+  - item: zones.front_edge:CE1
+    reason: CE1 marks where the wire of J2 pin 4 leaves through the front panel, above the wire slot; the case notches the panel over it
+    issue: https://github.com/feastorg/bread-mechanical/issues/27
+  - item: zones.front_edge:CE2
+    reason: CE2 marks where the wire of J2 pin 3 leaves through the front panel, above the wire slot; the case notches the panel over it
+    issue: https://github.com/feastorg/bread-mechanical/issues/27
+  - item: zones.front_edge:CE3
+    reason: CE3 marks where the wire of J2 pin 2 leaves through the front panel, above the wire slot; the case notches the panel over it
+    issue: https://github.com/feastorg/bread-mechanical/issues/27
+  - item: zones.front_edge:CE4
+    reason: CE4 marks where the wire of J2 pin 1 leaves through the front panel, above the wire slot; the case notches the panel over it
+    issue: https://github.com/feastorg/bread-mechanical/issues/27
   mcu:
     form_factor: nano
   core: v1
   heights:
     J2: 19.8
+    CE1: 10.5
+    CE2: 10.5
+    CE3: 10.5
+    CE4: 10.5
 interfaces:
   host:
     address_default: 18
