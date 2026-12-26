@@ -17,11 +17,14 @@ package.
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J2 | `DC_BUS+`, `DC_BUS-`, `I_IN-`, `I_IN+` beside the terminal | WAGO 2606-1104, 4 pins: **pin 1 DC_BUS+, pin 2 DC_BUS−** (voltage channel), **pins 3 and 4 the measured current path** (pin 4 to the ACS724's IP+, pin 3 to its IP−) |
+| J2 | `DC_BUS+`, `DC_BUS-`, `I_IN-`, `I_IN+` beside the terminal | Phoenix Contact 1719215 (SPT 5/ 4-H-7,5-ZB), a 4-way push-in terminal: **pin 1 DC_BUS+, pin 2 DC_BUS−** (voltage channel), **pins 3 and 4 the measured current path** (pin 4 to the ACS724's IP+, pin 3 to its IP−) |
 
 J1 is the bus socket.
 
-J2's pin names are on the top silkscreen beside the terminal, one per pole.
+J2's pin names are on the top silkscreen beside the terminal, one per pole. Its
+wire entries and release slots face the front edge. The entries are 6.9 mm above
+the board at their centre, and the panel's wire slot ends at 7.3 mm: the panel
+needs a notch over J2, or leave it off.
 The isolated side (GNDISO) is tied to DC_BUS− through NT2 and floats at the
 bus voltage.
 
@@ -52,7 +55,7 @@ protection against electric shock.** The parts are rated for more than the board
 | --- | --- | --- |
 | voltage side and the slice's ground side | 1.64 mm (C13 to R1); 2.21 mm between layers | ADuM5010: 5.3 mm, basic, 300 V rms. AMC1311B: 8.5 mm, reinforced |
 | current path and the slice's ground side | 2.94 mm (at U2); 2.82 mm between layers | ACS724: 4.2 mm, basic, 420 V DC |
-| current path and DC_BUS− | 5.62 mm on one layer; 2.44 mm sideways between layers, through the board | |
+| current path and DC_BUS− | 5.46 mm on one layer; 2.78 mm sideways between layers, through the board | |
 
 `hardware/BREAD_Slice.kicad_dru` holds these gaps in the design rule check. The fix
 for higher buses is tracked in
@@ -82,15 +85,14 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / Current &
   Voltage Reader / SLC_VCDC / G3 r1 12-2026".
-- Hand parts: A1 (Arduino A000005), D1, J1 (Sullins PPTC101LGBN-RC), J2 (WAGO
-  2606-1104/010-000) and U2 (ACS724LLCTR-50AB-T, on the back).
+- Hand parts: A1 (Arduino A000005), D1, J1 (Sullins PPTC101LGBN-RC), J2 (Phoenix
+  Contact 1719215) and U2 (ACS724LLCTR-50AB-T, on the back).
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
+  Trim J2's pins after soldering: they come 3.0 mm through the board, and the case
+  has 3.23 mm under it.
 - Tested: no bench records. The two front ends are checked in simulation
   (see [Use](#use)).
-- **The board does not fit under the case's lid.** J2, the WAGO 2606-1104, stands
-  24.0 mm above the board (WAGO's 3D model) and the case leaves 21.57 mm. Leave
-  the lid off until a lower terminal replaces it.
 - Known issues:
   [#2](https://github.com/feastorg/Slice_VCDC/issues/2) (r2: 5.3 mm
   isolation for buses above 60 V),

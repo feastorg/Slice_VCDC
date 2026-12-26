@@ -1,5 +1,5 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.3 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.3'
 id: slice-vcdc
 name: DC Voltage and Current Sensor
 summary: Isolated DC voltage (AMC1311) and current (ACS724) measurement slice.
@@ -19,12 +19,14 @@ hardware:
     reason: 10 A passes 2.67 mm of B.Cu beside U2, a 51 K rise on 1 oz and 16 K on 2 oz (IPC-2221)
     retire_by: r2 joins both layers at U2's current pins
   - item: zones.front_io:J2
-    reason: the WAGO bus and current-sense terminal sits 14.3 mm behind the front opening, where the isolated layout put it; its wires reach it with the slice out of the case
-    retire_by: the isolation rework (#2) moves J2 to the front edge
+    reason: J2, the Phoenix SPT 5 bus and current terminal, has its wire entries and release slots 0.9 mm inside the front edge, but its body is 24.15 mm deep and starts 14.0 mm behind the front opening
+    retire_by: the isolation rework (#2) picks a terminal whose body stays inside the front opening
     issue: 13
   mcu:
     form_factor: nano
   core: v1
+  heights:
+    J2: 19.8
 interfaces:
   host:
     address_default: 18
