@@ -19,7 +19,7 @@ hardware:
     reason: 10 A passes 2.67 mm of B.Cu beside U2, a 51 K rise on 1 oz and 16 K on 2 oz (IPC-2221)
     retire_by: r2 joins both layers at U2's current pins
   - item: zones.front_io:J2
-    reason: J2, the Phoenix SPT 5 bus and current terminal, has its wire entries and release slots 0.9 mm inside the front edge, but its body is 24.15 mm deep and starts 14.0 mm behind the front opening
+    reason: J2, the Phoenix SPT 5 bus and current terminal, has its wire entries and release slots 0.9 mm inside the front edge, but its body is 24.15 mm deep and starts 13.9 mm behind the front opening
     retire_by: the isolation rework (#2) picks a terminal whose body stays inside the front opening
     issue: 13
   - item: zones.front_edge:CE1
