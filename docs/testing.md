@@ -151,7 +151,7 @@ This board drives nothing: a stop shows only on the LED, and the readings go on.
 
 **A board that passes this page is still not ready for** a bus made from mains, or one above 60 V: step 9
 shows that nothing leaks, not that the gaps hold a surge. Also not tested: the readings over I2C (address
-18), INT, SYNC and the watchdog.
+17), INT, SYNC and the watchdog.
 
 ## Results
 

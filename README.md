@@ -113,7 +113,7 @@ The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about
 stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an unpowered Loaf: do not plug
 USB into a Slice there. Unplug it before you switch the Loaf off: other Slices may lack this protection.
 
-Firmware: `firmware/CR10.ino`, an I2C peripheral at address 18 that also prints
+Firmware: `firmware/CR10.ino`, an I2C peripheral at address 17 that also prints
 its readings on serial, 115200 baud. Build it with `pio run` in `firmware/`;
 `make -C test/host` there runs its host tests, after `pio pkg install`. It has not
 run on a board.
@@ -147,10 +147,11 @@ about 0.3 V. Over 4.8 V its output is shorted to +5V, or the forward current is 
 out of range: the sensor stops at about 4.7 V, which reads as 55 A. An output that
 is broken off floats, and can read as any current.
 
-**Do not run it beside an unchanged Slice_THRM_31855.** Both default to I2C address 18. They
-answer together, and the controller reads a mix of the two that can look like a
-number. Set `I2C_ADR` at the top of `firmware/CR10.ino` to 17, which no other Slice uses
-today, build it again, and tell the controller.
+**The I2C address is 17 (0x11).** Up to 2026-12-27 it was 18, the same as Slice_THRM_31855's. A
+controller set up for 18 no longer finds a Slice with this sketch: set it to 17. To keep the old
+number, add the line `build_flags = -DI2C_ADR=18` to `firmware/platformio.ini` and build the sketch
+again. **Never run it at 18 beside a Slice_THRM_31855:** they answer together, and the controller
+reads a mix of the two that can look like a number.
 
 **D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U7 keeps such a sketch from
 holding the other Slices at run, but this Slice would no longer see a stop. Do not run example sketches that use

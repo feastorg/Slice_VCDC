@@ -45,7 +45,7 @@ hardware:
     CE4: 10.5
 interfaces:
   host:
-    address_default: 18
+    address_default: 17
 metadata:
   tags:
   - power-monitoring

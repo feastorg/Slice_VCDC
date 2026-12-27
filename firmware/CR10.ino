@@ -4,7 +4,9 @@
 #include <bread_slice_core.h>
 #include <bsc_status_led.h>
 
-#define I2C_ADR 18 //Set this however you want
+#ifndef I2C_ADR
+#define I2C_ADR 17
+#endif
 
 typedef union //Define a float that can be broken up and sent via I2C
 {
@@ -71,7 +73,7 @@ void setup() {
   estop.begin();
   statusLed.begin();
   statusLed.set(bsc::StatusLed::Boot);
-  Wire.begin(I2C_ADR);                // join i2c bus with address #8
+  Wire.begin(I2C_ADR);                // join i2c bus as a target
   //Wire.onReceive(receiveEvent); // register event
   Wire.onRequest(requestEvent); // register event
 

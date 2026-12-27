@@ -77,6 +77,7 @@ int main()
     setup();
     hostMsStep = 0;
     CHECK(disables == 1);
+    CHECK(Wire.address == 17); // slice.yaml, address_default
     CHECK(enabledAt >= 1000 && hostWdtOn && hostWdtTimeout == WDTO_1S && hostWdtResets == 0);
 
     // Before the first reading an I2C read gives nan, not 0 A and 0 V.
