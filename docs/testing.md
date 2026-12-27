@@ -8,22 +8,27 @@ description: "First power-up and first checks for the DC voltage and current sli
 The board is not built, so nothing has been measured. If a step fails, switch off, do what it says, and
 repeat it before you go on. Values marked "calculated" are mine.
 
-- **You need** a Nano with the sketch of `firmware/`, which has not run on a board yet; a 12 V bench supply
-  and a **second bench supply** that can be set from 3 V to 12 V or more, 5 A or more, both with a current
-  limit and an output switch; a battery-powered meter; an oscilloscope; 10 kΩ; 1 kΩ on two clip leads with a
-  switch, the **stop lead**; a thermometer (infrared, or a probe under insulating tape); and at the end a
-  Loaf with its e-stop wired.
+- **You need** a Nano with the sketch of `firmware/`, which has not run on a board yet, and two 1 × 15
+  sockets for the Nano, soldered in its place; a 12 V bench supply and a **second bench supply** that can be
+  set from 3 V to 30 V, 5 A or more, both with a current limit and an output switch; a battery-powered
+  meter; an oscilloscope; 10 kΩ; the **stop lead**, a wire with 1 kΩ and a switch in it; a thermometer
+  (infrared, or a probe under insulating tape); and at the end a Loaf with its e-stop wired and **its own 12
+  V supply**, because step 12 uses both bench supplies. That can be the plug-in supply the Loaf will get
+  anyway.
 - **What can hurt:** nothing protects against reversed polarity on J1. J2 has no fuse: here the limits of
   the second supply do that job. Step 12 puts up to 60 V on J2: hands off J2 and the back while it is on.
-  **Never put mains, or anything rectified from mains, on J2.**
+  **Never put mains, or anything rectified from mains, on J2.** The board drives nothing, so nothing starts
+  when the stop is released.
 - **"Switch off"** means: the second supply, then USB out, then the 12 V. Wait until +5V reads under 1 V.
 - **If something smokes or gets hot: both supplies off at their output switches (in the Loaf, its supply
   too), then USB.**
 - **Two grounds.** GND is J1 pins 1, 5 and 10. The oscilloscope's ground is earthed, and so is a computer's
   USB: they go to GND only, never to J2 or to the parts on the back between J2 and U3 or U4, tip included.
   Those parts stand on the bus you measure. Only the meter may go there.
-- **The second supply must float.** With it unplugged from the board, measure from its plus and its minus to
-  the earth pin of its mains plug: both open. If there is a metal link from minus to earth, take it off.
+- **Does it float?** For each bench supply, with nothing connected and its output off, measure from its plus
+  and its minus to the earth pin of its mains plug: both open. If a metal link joins minus to earth, take it
+  off. If both supplies are in one case, measure also from each output of one to each output of the other:
+  open. The second supply must float in every step, both in step 12.
 
 ## Before power
 
@@ -77,13 +82,12 @@ From here on: 12 V on first, then USB, then the second supply. `pio device monit
 lines such as `0.12, nan, -0.15, nan`: the current in A, and third the bus voltage in V. The other two are
 always `nan`, and all four are for the first second.
 
-7. **Zero.** J2 empty: the current reads −0.4 to 0.4 A at 25 °C or more (−0.8 to 0.8 A in the cold), the
+7. **Zero.** J2 empty: the current reads −0.4 to 0.4 A at 25 °C or more (−0.9 to 0.9 A in the cold), the
    voltage −0.7 to 0.7 V. Write the current down: it is the zero for step 10.
    - `nan` on the first or third place: back to step 4.
 8. **Voltage.** Switch off. Second supply at 12 V, limit 10 mA or its lowest: plus to `DC_BUS+`, minus to
    `DC_BUS-`, nothing on the other two poles. Switch on, the meter across J2. At 12 V the third number is
-   within 1.1 V of the meter, and within 1.7 V at 30 V if the supply goes so far. The first number does not
-   move.
+   within 1.1 V of the meter, and at 30 V within 1.7 V. The first number does not move.
    - Negative, or `nan`: plus and minus are swapped. Near 0 with the meter at 12 V: a broken joint in RX1 to
      RX6. About 6 times too low: RX1 to RX6 are 665 kΩ. Do not go on until they are 100 kΩ.
 9. **Isolation.** Switch off and take the wires off J2. Join all four poles of J2 with short wires. Second
@@ -106,24 +110,27 @@ always `nan`, and all four are for the first second.
 
 This board drives nothing: a stop shows only on the LED, and the readings go on.
 
-11. The LED is red so far, as the line is open. Switch off. Clip the stop lead, closed, from the Nano's 5V
-    pin through its 1 kΩ to J1 pin 6 ("ESTOP"), and check that it touches no other pin. Switch on: the LED
-    is green. Open the lead: red at once, and the lines on serial go on. Close it: green again.
+11. The LED is red so far, as the line is open. Switch off. The stop lead goes, closed, from +5V to J1 pin 6
+    ("ESTOP"), touching no other pin. Take +5V from the Nano's 6-pin ICSP header with a socket wire, not a
+    clip: VCC, the pin that reads under 1 Ω to C3, the end away from J1, with everything off. Switch on: the
+    LED is green. Open the lead: red at once, and the lines on serial go on. Close it: green again.
     - Always red: J1 pin 6 should read about 5 V. Check R10, U7 and R15. Always green: check U7 and R11.
     - In both cases switch off and take the stop lead off.
 
-## In the Loaf, at the highest voltage
+## In the Loaf, at 60 V
 
 12. Seat the Slice with the Loaf off, no other Slice in it, and its stop pressed. Loaf on, then USB: the LED
     is red. Release the stop: green. Then switch off, USB first.
-    - Both bench supplies are free now and add up in series. **Both must float,** as measured at the top.
-      Outputs off, each at its highest voltage but 30.0 V at most, and its lowest limit. First supply's plus
-      to the second's minus, first supply's minus to `DC_BUS-`, second supply's plus to `DC_BUS+`.
-    - Loaf on, USB, then both outputs. The third number is within 0.7 V plus a thirtieth of what the meter
-      reads across J2: 2.7 V at 60 V. **60 V is the board's limit.** Write down how far you got: above that
-      the channel is not tested.
+    - Both bench supplies are free now and add up in series. **Both must float,** as measured at the top. If
+      one does not, or its manual forbids a series connection, use one supply, stop at 30 V, and write that
+      down. Outputs off, each at 30.0 V and its lowest limit. First supply's plus to the second's minus,
+      first supply's minus to `DC_BUS-`, second supply's plus to `DC_BUS+`.
+    - Clip the meter across J2 now, so that nobody has to touch it later. Loaf on, USB, then both outputs.
+      The third number is within 0.7 V plus a thirtieth of what the meter reads across J2: 2.7 V at 60 V.
+      **60 V is the board's limit.** Write down how far you got: above that the channel is not tested.
     - Too low, and it does not follow above some voltage: check U3 and U6. In both cases both outputs off,
-      wait until J2 reads under 1 V, USB out, Loaf off, and take the wires off J2.
+      wait until J2 reads under 1 V. If it falls slowly, clip the 10 kΩ across J2: clips only, no fingers.
+      Then USB out, Loaf off, and take the wires off J2.
 
 ## At its limits
 
