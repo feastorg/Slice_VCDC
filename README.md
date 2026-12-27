@@ -99,8 +99,8 @@ ACS724's pins, rises about 16 °C at 10 A in 2 oz, and about 51 °C in 1 oz
   hand parts; a break-off tab sits partly in front of D1.
   Trim J2's pins after soldering: they come 3.0 mm through the board, and the case
   has 3.23 mm under it.
-- Tested: no bench records. The two front ends are checked in simulation
-  (see [Use](#use)).
+- Tested: no bench records. The first power-up is in [Testing](docs/testing.md). The
+  two front ends are checked in simulation (see [Use](#use)).
 - Known issues:
   [#2](https://github.com/feastorg/Slice_VCDC/issues/2) (r2: 5.3 mm
   isolation for buses above 60 V),
